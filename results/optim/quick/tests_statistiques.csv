@@ -1,0 +1,113 @@
+kind,family,label,p,probleme,groupe,stat,a,b,contraste,n_nonzero,rang_biserial,mediane_diff,frac_a_meilleur,p_holm_local,p_holm_global,sig_brut,sig_local,sig_global,perdu_par_correction_globale
+friedman,sphere_nondec|principal,"Friedman principal (GWO, MP-3x10, PSO, RS)",0.02929088653488826,sphere_nondec,principal,9.0,,,,,,,,0.20503620574421783,1.0,True,False,False,False
+friedman,rosenbrock_nondec|principal,"Friedman principal (GWO, MP-3x10, PSO, RS)",0.07189777249646509,rosenbrock_nondec,principal,7.0,,,,,,,,0.5032844074752556,1.0,False,False,False,False
+friedman,rastrigin_nondec|principal,"Friedman principal (GWO, MP-3x10, PSO, RS)",0.1217566197112535,rastrigin_nondec,principal,5.800000000000004,,,,,,,,0.8522963379787745,1.0,False,False,False,False
+friedman,ackley_nondec|principal,"Friedman principal (GWO, MP-3x10, PSO, RS)",0.02929088653488826,ackley_nondec,principal,9.0,,,,,,,,0.20503620574421783,1.0,True,False,False,False
+friedman,griewank_nondec|principal,"Friedman principal (GWO, MP-3x10, PSO, RS)",0.04205418289496618,griewank_nondec,principal,8.200000000000003,,,,,,,,0.29437928026476323,1.0,True,False,False,False
+friedman,sphere_dec|principal,"Friedman principal (GWO, MP-3x10, PSO, RS)",0.04205418289496618,sphere_dec,principal,8.200000000000003,,,,,,,,0.29437928026476323,1.0,True,False,False,False
+friedman,rosenbrock_dec|principal,"Friedman principal (GWO, MP-3x10, PSO, RS)",0.04205418289496618,rosenbrock_dec,principal,8.200000000000003,,,,,,,,0.29437928026476323,1.0,True,False,False,False
+friedman,rastrigin_dec|principal,"Friedman principal (GWO, MP-3x10, PSO, RS)",0.04205418289496618,rastrigin_dec,principal,8.200000000000003,,,,,,,,0.29437928026476323,1.0,True,False,False,False
+friedman,ackley_dec|principal,"Friedman principal (GWO, MP-3x10, PSO, RS)",0.04205418289496618,ackley_dec,principal,8.200000000000003,,,,,,,,0.29437928026476323,1.0,True,False,False,False
+friedman,griewank_dec|principal,"Friedman principal (GWO, MP-3x10, PSO, RS)",0.02929088653488826,griewank_dec,principal,9.0,,,,,,,,0.20503620574421783,1.0,True,False,False,False
+friedman,global|principal,Friedman principal sur les 10 problèmes,0.00020937828737529863,(tous),principal,19.560000000000002,,,,,,,,0.00020937828737529863,0.02345036818603345,True,True,True,False
+friedman,sphere_nondec|ablation,"Friedman ablation (GWO, GWO-10, MP-3x10-sansmig, MP-3x10)",0.043770329447296565,sphere_nondec,ablation,8.111111111111116,,,,,,,,0.17508131778918626,1.0,True,False,False,False
+friedman,rosenbrock_nondec|ablation,"Friedman ablation (GWO, GWO-10, MP-3x10-sansmig, MP-3x10)",0.5319483712104878,rosenbrock_nondec,ablation,2.200000000000003,,,,,,,,1.0,1.0,False,False,False,False
+friedman,rastrigin_nondec|ablation,"Friedman ablation (GWO, GWO-10, MP-3x10-sansmig, MP-3x10)",0.5319483712104878,rastrigin_nondec,ablation,2.200000000000003,,,,,,,,1.0,1.0,False,False,False,False
+friedman,ackley_nondec|ablation,"Friedman ablation (GWO, GWO-10, MP-3x10-sansmig, MP-3x10)",0.02929088653488826,ackley_nondec,ablation,9.0,,,,,,,,0.11716354613955304,1.0,True,False,False,False
+friedman,griewank_nondec|ablation,"Friedman ablation (GWO, GWO-10, MP-3x10-sansmig, MP-3x10)",0.9775892977616489,griewank_nondec,ablation,0.20000000000000284,,,,,,,,1.0,1.0,False,False,False,False
+friedman,sphere_dec|ablation,"Friedman ablation (GWO, GWO-10, MP-3x10-sansmig, MP-3x10)",0.33396524909015995,sphere_dec,ablation,3.4000000000000057,,,,,,,,1.0,1.0,False,False,False,False
+friedman,rosenbrock_dec|ablation,"Friedman ablation (GWO, GWO-10, MP-3x10-sansmig, MP-3x10)",0.06018432387173455,rosenbrock_dec,ablation,7.400000000000006,,,,,,,,0.2407372954869382,1.0,False,False,False,False
+friedman,rastrigin_dec|ablation,"Friedman ablation (GWO, GWO-10, MP-3x10-sansmig, MP-3x10)",0.1217566197112535,rastrigin_dec,ablation,5.800000000000004,,,,,,,,0.487026478845014,1.0,False,False,False,False
+friedman,ackley_dec|ablation,"Friedman ablation (GWO, GWO-10, MP-3x10-sansmig, MP-3x10)",0.9775892977616489,ackley_dec,ablation,0.20000000000000284,,,,,,,,1.0,1.0,False,False,False,False
+friedman,griewank_dec|ablation,"Friedman ablation (GWO, GWO-10, MP-3x10-sansmig, MP-3x10)",0.14474357941485547,griewank_dec,ablation,5.400000000000006,,,,,,,,0.5789743176594219,1.0,False,False,False,False
+friedman,global|ablation,Friedman ablation sur les 10 problèmes,0.12239901974206502,(tous),ablation,5.787878787878777,,,,,,,,0.12239901974206502,1.0,False,False,False,False
+wilcoxon,sphere_nondec|principal,GWO vs MP-3x10,0.25,sphere_nondec,principal,0.0,GWO,MP-3x10,,3.0,-1.0,-1.6154916290516788e-06,1.0,1.0,1.0,False,False,False,False
+wilcoxon,sphere_nondec|principal,GWO vs PSO,0.25,sphere_nondec,principal,0.0,GWO,PSO,,3.0,-1.0,-0.06342475100016265,1.0,1.0,1.0,False,False,False,False
+wilcoxon,sphere_nondec|principal,GWO vs RS,0.25,sphere_nondec,principal,0.0,GWO,RS,,3.0,-1.0,-5924.253719776467,1.0,1.0,1.0,False,False,False,False
+wilcoxon,sphere_nondec|principal,MP-3x10 vs PSO,0.25,sphere_nondec,principal,0.0,MP-3x10,PSO,,3.0,-1.0,-0.06342396649263513,1.0,1.0,1.0,False,False,False,False
+wilcoxon,sphere_nondec|principal,MP-3x10 vs RS,0.25,sphere_nondec,principal,0.0,MP-3x10,RS,,3.0,-1.0,-5924.253718160975,1.0,1.0,1.0,False,False,False,False
+wilcoxon,sphere_nondec|principal,PSO vs RS,0.25,sphere_nondec,principal,0.0,PSO,RS,,3.0,-1.0,-5924.0394537871925,1.0,1.0,1.0,False,False,False,False
+wilcoxon,sphere_nondec|ablation,MP-3x10 vs MP-3x10-sansmig,0.75,sphere_nondec,ablation,2.0,MP-3x10,MP-3x10-sansmig,"effet de la migration (meutes de 10, itérations égales)",3.0,-0.3333333333333333,-1.4304014112013906e-06,0.6666666666666666,1.0,1.0,False,False,False,False
+wilcoxon,sphere_nondec|ablation,MP-3x10-sansmig vs GWO,0.25,sphere_nondec,ablation,0.0,MP-3x10-sansmig,GWO,1 meute de 30 vs 3 meutes indépendantes de 10 (itérations égales),3.0,1.0,3.0913251044533726e-06,0.0,0.75,1.0,False,False,False,False
+wilcoxon,sphere_nondec|ablation,GWO-10 vs GWO,1.0,sphere_nondec,ablation,,GWO-10,GWO,"taille de meute 10 vs 30 (budget égal, 3x plus d'itérations pour GWO-10)",0.0,0.0,0.0,0.0,1.0,1.0,False,False,False,False
+wilcoxon,rosenbrock_nondec|principal,GWO vs MP-3x10,0.25,rosenbrock_nondec,principal,0.0,GWO,MP-3x10,,3.0,-1.0,-1.039377580927452,1.0,1.0,1.0,False,False,False,False
+wilcoxon,rosenbrock_nondec|principal,GWO vs PSO,0.75,rosenbrock_nondec,principal,2.0,GWO,PSO,,3.0,-0.3333333333333333,-0.3741956862607454,0.6666666666666666,1.0,1.0,False,False,False,False
+wilcoxon,rosenbrock_nondec|principal,GWO vs RS,0.25,rosenbrock_nondec,principal,0.0,GWO,RS,,3.0,-1.0,-4906723.02631294,1.0,1.0,1.0,False,False,False,False
+wilcoxon,rosenbrock_nondec|principal,MP-3x10 vs PSO,1.0,rosenbrock_nondec,principal,3.0,MP-3x10,PSO,,3.0,0.0,0.47959589658419244,0.3333333333333333,1.0,1.0,False,False,False,False
+wilcoxon,rosenbrock_nondec|principal,MP-3x10 vs RS,0.25,rosenbrock_nondec,principal,0.0,MP-3x10,RS,,3.0,-1.0,-4906722.172521357,1.0,1.0,1.0,False,False,False,False
+wilcoxon,rosenbrock_nondec|principal,PSO vs RS,0.25,rosenbrock_nondec,principal,0.0,PSO,RS,,3.0,-1.0,-4906722.652117253,1.0,1.0,1.0,False,False,False,False
+wilcoxon,rosenbrock_nondec|ablation,MP-3x10 vs MP-3x10-sansmig,0.5,rosenbrock_nondec,ablation,1.0,MP-3x10,MP-3x10-sansmig,"effet de la migration (meutes de 10, itérations égales)",3.0,0.6666666666666666,0.514104260889745,0.3333333333333333,1.0,1.0,False,False,False,False
+wilcoxon,rosenbrock_nondec|ablation,MP-3x10-sansmig vs GWO,0.5,rosenbrock_nondec,ablation,1.0,MP-3x10-sansmig,GWO,1 meute de 30 vs 3 meutes indépendantes de 10 (itérations égales),3.0,0.6666666666666666,0.9003709112140097,0.3333333333333333,1.0,1.0,False,False,False,False
+wilcoxon,rosenbrock_nondec|ablation,GWO-10 vs GWO,1.0,rosenbrock_nondec,ablation,3.0,GWO-10,GWO,"taille de meute 10 vs 30 (budget égal, 3x plus d'itérations pour GWO-10)",3.0,0.0,-0.9503799688901502,0.6666666666666666,1.0,1.0,False,False,False,False
+wilcoxon,rastrigin_nondec|principal,GWO vs MP-3x10,1.0,rastrigin_nondec,principal,3.0,GWO,MP-3x10,,3.0,0.0,-9.98872065204564,0.6666666666666666,1.0,1.0,False,False,False,False
+wilcoxon,rastrigin_nondec|principal,GWO vs PSO,0.5,rastrigin_nondec,principal,1.0,GWO,PSO,,3.0,0.6666666666666666,3.2224030667268444,0.3333333333333333,1.0,1.0,False,False,False,False
+wilcoxon,rastrigin_nondec|principal,GWO vs RS,0.25,rastrigin_nondec,principal,0.0,GWO,RS,,3.0,-1.0,-67.99075151432613,1.0,1.0,1.0,False,False,False,False
+wilcoxon,rastrigin_nondec|principal,MP-3x10 vs PSO,0.5,rastrigin_nondec,principal,1.0,MP-3x10,PSO,,3.0,0.6666666666666666,13.211123718772484,0.3333333333333333,1.0,1.0,False,False,False,False
+wilcoxon,rastrigin_nondec|principal,MP-3x10 vs RS,0.25,rastrigin_nondec,principal,0.0,MP-3x10,RS,,3.0,-1.0,-58.00203086228049,1.0,1.0,1.0,False,False,False,False
+wilcoxon,rastrigin_nondec|principal,PSO vs RS,0.25,rastrigin_nondec,principal,0.0,PSO,RS,,3.0,-1.0,-68.36833195680587,1.0,1.0,1.0,False,False,False,False
+wilcoxon,rastrigin_nondec|ablation,MP-3x10 vs MP-3x10-sansmig,0.5,rastrigin_nondec,ablation,1.0,MP-3x10,MP-3x10-sansmig,"effet de la migration (meutes de 10, itérations égales)",3.0,0.6666666666666666,5.914017366343012,0.3333333333333333,1.0,1.0,False,False,False,False
+wilcoxon,rastrigin_nondec|ablation,MP-3x10-sansmig vs GWO,0.75,rastrigin_nondec,ablation,2.0,MP-3x10-sansmig,GWO,1 meute de 30 vs 3 meutes indépendantes de 10 (itérations égales),3.0,-0.3333333333333333,-3.2044154797943794,0.6666666666666666,1.0,1.0,False,False,False,False
+wilcoxon,rastrigin_nondec|ablation,GWO-10 vs GWO,0.25,rastrigin_nondec,ablation,0.0,GWO-10,GWO,"taille de meute 10 vs 30 (budget égal, 3x plus d'itérations pour GWO-10)",3.0,-1.0,-7.946722104213638,1.0,1.0,1.0,False,False,False,False
+wilcoxon,ackley_nondec|principal,GWO vs MP-3x10,0.25,ackley_nondec,principal,0.0,GWO,MP-3x10,,3.0,-1.0,-0.00042383043974369983,1.0,1.0,1.0,False,False,False,False
+wilcoxon,ackley_nondec|principal,GWO vs PSO,0.25,ackley_nondec,principal,0.0,GWO,PSO,,3.0,-1.0,-0.18952533531407978,1.0,1.0,1.0,False,False,False,False
+wilcoxon,ackley_nondec|principal,GWO vs RS,0.25,ackley_nondec,principal,0.0,GWO,RS,,3.0,-1.0,-17.686100423361037,1.0,1.0,1.0,False,False,False,False
+wilcoxon,ackley_nondec|principal,MP-3x10 vs PSO,0.25,ackley_nondec,principal,0.0,MP-3x10,PSO,,3.0,-1.0,-0.1893252927914486,1.0,1.0,1.0,False,False,False,False
+wilcoxon,ackley_nondec|principal,MP-3x10 vs RS,0.25,ackley_nondec,principal,0.0,MP-3x10,RS,,3.0,-1.0,-17.68567659292129,1.0,1.0,1.0,False,False,False,False
+wilcoxon,ackley_nondec|principal,PSO vs RS,0.25,ackley_nondec,principal,0.0,PSO,RS,,3.0,-1.0,-17.510715174174663,1.0,1.0,1.0,False,False,False,False
+wilcoxon,ackley_nondec|ablation,MP-3x10 vs MP-3x10-sansmig,0.25,ackley_nondec,ablation,0.0,MP-3x10,MP-3x10-sansmig,"effet de la migration (meutes de 10, itérations égales)",3.0,-1.0,-0.000274010285481463,1.0,0.75,1.0,False,False,False,False
+wilcoxon,ackley_nondec|ablation,MP-3x10-sansmig vs GWO,0.25,ackley_nondec,ablation,0.0,MP-3x10-sansmig,GWO,1 meute de 30 vs 3 meutes indépendantes de 10 (itérations égales),3.0,1.0,0.0008304448788631902,0.0,0.75,1.0,False,False,False,False
+wilcoxon,ackley_nondec|ablation,GWO-10 vs GWO,0.25,ackley_nondec,ablation,0.0,GWO-10,GWO,"taille de meute 10 vs 30 (budget égal, 3x plus d'itérations pour GWO-10)",3.0,-1.0,-1.5881955479635224e-06,1.0,0.75,1.0,False,False,False,False
+wilcoxon,griewank_nondec|principal,GWO vs MP-3x10,0.5,griewank_nondec,principal,1.0,GWO,MP-3x10,,3.0,0.6666666666666666,0.029134032090957836,0.3333333333333333,1.0,1.0,False,False,False,False
+wilcoxon,griewank_nondec|principal,GWO vs PSO,0.25,griewank_nondec,principal,0.0,GWO,PSO,,3.0,-1.0,-0.26100812515144234,1.0,1.0,1.0,False,False,False,False
+wilcoxon,griewank_nondec|principal,GWO vs RS,0.25,griewank_nondec,principal,0.0,GWO,RS,,3.0,-1.0,-54.19638961947521,1.0,1.0,1.0,False,False,False,False
+wilcoxon,griewank_nondec|principal,MP-3x10 vs PSO,0.25,griewank_nondec,principal,0.0,MP-3x10,PSO,,3.0,-1.0,-0.29014215724240017,1.0,1.0,1.0,False,False,False,False
+wilcoxon,griewank_nondec|principal,MP-3x10 vs RS,0.25,griewank_nondec,principal,0.0,MP-3x10,RS,,3.0,-1.0,-54.227080127842996,1.0,1.0,1.0,False,False,False,False
+wilcoxon,griewank_nondec|principal,PSO vs RS,0.25,griewank_nondec,principal,0.0,PSO,RS,,3.0,-1.0,-53.75377853799038,1.0,1.0,1.0,False,False,False,False
+wilcoxon,griewank_nondec|ablation,MP-3x10 vs MP-3x10-sansmig,1.0,griewank_nondec,ablation,3.0,MP-3x10,MP-3x10-sansmig,"effet de la migration (meutes de 10, itérations égales)",3.0,0.0,0.003650829065335842,0.3333333333333333,1.0,1.0,False,False,False,False
+wilcoxon,griewank_nondec|ablation,MP-3x10-sansmig vs GWO,1.0,griewank_nondec,ablation,3.0,MP-3x10-sansmig,GWO,1 meute de 30 vs 3 meutes indépendantes de 10 (itérations égales),3.0,0.0,0.001273383802580054,0.3333333333333333,1.0,1.0,False,False,False,False
+wilcoxon,griewank_nondec|ablation,GWO-10 vs GWO,0.5,griewank_nondec,ablation,1.0,GWO-10,GWO,"taille de meute 10 vs 30 (budget égal, 3x plus d'itérations pour GWO-10)",3.0,-0.6666666666666666,-0.05104028192488702,0.6666666666666666,1.0,1.0,False,False,False,False
+wilcoxon,sphere_dec|principal,GWO vs MP-3x10,0.75,sphere_dec,principal,2.0,GWO,MP-3x10,,3.0,-0.3333333333333333,-0.09767391197158404,0.6666666666666666,1.0,1.0,False,False,False,False
+wilcoxon,sphere_dec|principal,GWO vs PSO,0.25,sphere_dec,principal,0.0,GWO,PSO,,3.0,1.0,2.557512293208898,0.0,1.0,1.0,False,False,False,False
+wilcoxon,sphere_dec|principal,GWO vs RS,0.25,sphere_dec,principal,0.0,GWO,RS,,3.0,-1.0,-8808.601701735615,1.0,1.0,1.0,False,False,False,False
+wilcoxon,sphere_dec|principal,MP-3x10 vs PSO,0.25,sphere_dec,principal,0.0,MP-3x10,PSO,,3.0,1.0,1.9676497362843755,0.0,1.0,1.0,False,False,False,False
+wilcoxon,sphere_dec|principal,MP-3x10 vs RS,0.25,sphere_dec,principal,0.0,MP-3x10,RS,,3.0,-1.0,-8808.504027823645,1.0,1.0,1.0,False,False,False,False
+wilcoxon,sphere_dec|principal,PSO vs RS,0.25,sphere_dec,principal,0.0,PSO,RS,,3.0,-1.0,-8809.013519823618,1.0,1.0,1.0,False,False,False,False
+wilcoxon,sphere_dec|ablation,MP-3x10 vs MP-3x10-sansmig,0.25,sphere_dec,ablation,0.0,MP-3x10,MP-3x10-sansmig,"effet de la migration (meutes de 10, itérations égales)",3.0,-1.0,-60.49610098261286,1.0,1.0,1.0,False,False,False,False
+wilcoxon,sphere_dec|ablation,MP-3x10-sansmig vs GWO,0.25,sphere_dec,ablation,0.0,MP-3x10-sansmig,GWO,1 meute de 30 vs 3 meutes indépendantes de 10 (itérations égales),3.0,1.0,60.59377489458444,0.0,1.0,1.0,False,False,False,False
+wilcoxon,sphere_dec|ablation,GWO-10 vs GWO,0.5,sphere_dec,ablation,1.0,GWO-10,GWO,"taille de meute 10 vs 30 (budget égal, 3x plus d'itérations pour GWO-10)",3.0,0.6666666666666666,173.9386158501261,0.3333333333333333,1.0,1.0,False,False,False,False
+wilcoxon,rosenbrock_dec|principal,GWO vs MP-3x10,0.25,rosenbrock_dec,principal,0.0,GWO,MP-3x10,,3.0,-1.0,-2120.2934122600473,1.0,1.0,1.0,False,False,False,False
+wilcoxon,rosenbrock_dec|principal,GWO vs PSO,0.75,rosenbrock_dec,principal,2.0,GWO,PSO,,3.0,0.3333333333333333,11.154458413898643,0.3333333333333333,1.0,1.0,False,False,False,False
+wilcoxon,rosenbrock_dec|principal,GWO vs RS,0.25,rosenbrock_dec,principal,0.0,GWO,RS,,3.0,-1.0,-8158364.74099496,1.0,1.0,1.0,False,False,False,False
+wilcoxon,rosenbrock_dec|principal,MP-3x10 vs PSO,0.25,rosenbrock_dec,principal,0.0,MP-3x10,PSO,,3.0,1.0,2414.2750845172923,0.0,1.0,1.0,False,False,False,False
+wilcoxon,rosenbrock_dec|principal,MP-3x10 vs RS,0.25,rosenbrock_dec,principal,0.0,MP-3x10,RS,,3.0,-1.0,-8158115.678132836,1.0,1.0,1.0,False,False,False,False
+wilcoxon,rosenbrock_dec|principal,PSO vs RS,0.25,rosenbrock_dec,principal,0.0,PSO,RS,,3.0,-1.0,-8158375.895453374,1.0,1.0,1.0,False,False,False,False
+wilcoxon,rosenbrock_dec|ablation,MP-3x10 vs MP-3x10-sansmig,0.75,rosenbrock_dec,ablation,2.0,MP-3x10,MP-3x10-sansmig,"effet de la migration (meutes de 10, itérations égales)",3.0,-0.3333333333333333,-275.7757236601272,0.6666666666666666,1.0,1.0,False,False,False,False
+wilcoxon,rosenbrock_dec|ablation,MP-3x10-sansmig vs GWO,0.25,rosenbrock_dec,ablation,0.0,MP-3x10-sansmig,GWO,1 meute de 30 vs 3 meutes indépendantes de 10 (itérations égales),3.0,1.0,573.9892437377871,0.0,0.75,1.0,False,False,False,False
+wilcoxon,rosenbrock_dec|ablation,GWO-10 vs GWO,1.0,rosenbrock_dec,ablation,3.0,GWO-10,GWO,"taille de meute 10 vs 30 (budget égal, 3x plus d'itérations pour GWO-10)",3.0,0.0,14.262355381532416,0.3333333333333333,1.0,1.0,False,False,False,False
+wilcoxon,rastrigin_dec|principal,GWO vs MP-3x10,0.25,rastrigin_dec,principal,0.0,GWO,MP-3x10,,3.0,-1.0,-13.293810575116765,1.0,1.0,1.0,False,False,False,False
+wilcoxon,rastrigin_dec|principal,GWO vs PSO,0.5,rastrigin_dec,principal,1.0,GWO,PSO,,3.0,0.6666666666666666,15.717797965132284,0.3333333333333333,1.0,1.0,False,False,False,False
+wilcoxon,rastrigin_dec|principal,GWO vs RS,0.25,rastrigin_dec,principal,0.0,GWO,RS,,3.0,-1.0,-49.92110117796349,1.0,1.0,1.0,False,False,False,False
+wilcoxon,rastrigin_dec|principal,MP-3x10 vs PSO,0.25,rastrigin_dec,principal,0.0,MP-3x10,PSO,,3.0,1.0,28.56358731537914,0.0,1.0,1.0,False,False,False,False
+wilcoxon,rastrigin_dec|principal,MP-3x10 vs RS,0.25,rastrigin_dec,principal,0.0,MP-3x10,RS,,3.0,-1.0,-36.62729060284673,1.0,1.0,1.0,False,False,False,False
+wilcoxon,rastrigin_dec|principal,PSO vs RS,0.25,rastrigin_dec,principal,0.0,PSO,RS,,3.0,-1.0,-65.63889914309578,1.0,1.0,1.0,False,False,False,False
+wilcoxon,rastrigin_dec|ablation,MP-3x10 vs MP-3x10-sansmig,0.25,rastrigin_dec,ablation,0.0,MP-3x10,MP-3x10-sansmig,"effet de la migration (meutes de 10, itérations égales)",3.0,1.0,9.864704247883594,0.0,0.75,1.0,False,False,False,False
+wilcoxon,rastrigin_dec|ablation,MP-3x10-sansmig vs GWO,0.75,rastrigin_dec,ablation,2.0,MP-3x10-sansmig,GWO,1 meute de 30 vs 3 meutes indépendantes de 10 (itérations égales),3.0,0.3333333333333333,3.429106327233171,0.3333333333333333,1.0,1.0,False,False,False,False
+wilcoxon,rastrigin_dec|ablation,GWO-10 vs GWO,0.5,rastrigin_dec,ablation,1.0,GWO-10,GWO,"taille de meute 10 vs 30 (budget égal, 3x plus d'itérations pour GWO-10)",3.0,-0.6666666666666666,-15.381740469600674,0.6666666666666666,1.0,1.0,False,False,False,False
+wilcoxon,ackley_dec|principal,GWO vs MP-3x10,0.75,ackley_dec,principal,2.0,GWO,MP-3x10,,3.0,0.3333333333333333,0.19909769530721655,0.3333333333333333,1.0,1.0,False,False,False,False
+wilcoxon,ackley_dec|principal,GWO vs PSO,0.25,ackley_dec,principal,0.0,GWO,PSO,,3.0,1.0,1.2019813961641763,0.0,1.0,1.0,False,False,False,False
+wilcoxon,ackley_dec|principal,GWO vs RS,0.25,ackley_dec,principal,0.0,GWO,RS,,3.0,-1.0,-16.941427018946136,1.0,1.0,1.0,False,False,False,False
+wilcoxon,ackley_dec|principal,MP-3x10 vs PSO,0.25,ackley_dec,principal,0.0,MP-3x10,PSO,,3.0,1.0,1.4197435038379647,0.0,1.0,1.0,False,False,False,False
+wilcoxon,ackley_dec|principal,MP-3x10 vs RS,0.25,ackley_dec,principal,0.0,MP-3x10,RS,,3.0,-1.0,-17.140524714253353,1.0,1.0,1.0,False,False,False,False
+wilcoxon,ackley_dec|principal,PSO vs RS,0.25,ackley_dec,principal,0.0,PSO,RS,,3.0,-1.0,-18.143408415110315,1.0,1.0,1.0,False,False,False,False
+wilcoxon,ackley_dec|ablation,MP-3x10 vs MP-3x10-sansmig,1.0,ackley_dec,ablation,3.0,MP-3x10,MP-3x10-sansmig,"effet de la migration (meutes de 10, itérations égales)",3.0,0.0,0.039184305417323984,0.3333333333333333,1.0,1.0,False,False,False,False
+wilcoxon,ackley_dec|ablation,MP-3x10-sansmig vs GWO,0.75,ackley_dec,ablation,2.0,MP-3x10-sansmig,GWO,1 meute de 30 vs 3 meutes indépendantes de 10 (itérations égales),3.0,0.3333333333333333,0.7513095196039719,0.3333333333333333,1.0,1.0,False,False,False,False
+wilcoxon,ackley_dec|ablation,GWO-10 vs GWO,0.75,ackley_dec,ablation,2.0,GWO-10,GWO,"taille de meute 10 vs 30 (budget égal, 3x plus d'itérations pour GWO-10)",3.0,0.3333333333333333,1.655928176981494,0.3333333333333333,1.0,1.0,False,False,False,False
+wilcoxon,griewank_dec|principal,GWO vs MP-3x10,0.25,griewank_dec,principal,0.0,GWO,MP-3x10,,3.0,1.0,0.10733585818663205,0.0,1.0,1.0,False,False,False,False
+wilcoxon,griewank_dec|principal,GWO vs PSO,0.25,griewank_dec,principal,0.0,GWO,PSO,,3.0,1.0,0.3265795192986969,0.0,1.0,1.0,False,False,False,False
+wilcoxon,griewank_dec|principal,GWO vs RS,0.25,griewank_dec,principal,0.0,GWO,RS,,3.0,-1.0,-59.463272246544,1.0,1.0,1.0,False,False,False,False
+wilcoxon,griewank_dec|principal,MP-3x10 vs PSO,0.25,griewank_dec,principal,0.0,MP-3x10,PSO,,3.0,1.0,0.180383934580284,0.0,1.0,1.0,False,False,False,False
+wilcoxon,griewank_dec|principal,MP-3x10 vs RS,0.25,griewank_dec,principal,0.0,MP-3x10,RS,,3.0,-1.0,-60.40290233489885,1.0,1.0,1.0,False,False,False,False
+wilcoxon,griewank_dec|principal,PSO vs RS,0.25,griewank_dec,principal,0.0,PSO,RS,,3.0,-1.0,-60.58328626947913,1.0,1.0,1.0,False,False,False,False
+wilcoxon,griewank_dec|ablation,MP-3x10 vs MP-3x10-sansmig,0.25,griewank_dec,ablation,0.0,MP-3x10,MP-3x10-sansmig,"effet de la migration (meutes de 10, itérations égales)",3.0,-1.0,-0.20479968878826882,1.0,0.75,1.0,False,False,False,False
+wilcoxon,griewank_dec|ablation,MP-3x10-sansmig vs GWO,0.75,griewank_dec,ablation,2.0,MP-3x10-sansmig,GWO,1 meute de 30 vs 3 meutes indépendantes de 10 (itérations égales),3.0,0.3333333333333333,0.07949862312619627,0.3333333333333333,0.75,1.0,False,False,False,False
+wilcoxon,griewank_dec|ablation,GWO-10 vs GWO,0.25,griewank_dec,ablation,0.0,GWO-10,GWO,"taille de meute 10 vs 30 (budget égal, 3x plus d'itérations pour GWO-10)",3.0,-1.0,-0.07915865937679256,1.0,0.75,1.0,False,False,False,False

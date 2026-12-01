@@ -50,7 +50,11 @@ class OptResult:
 
 @runtime_checkable
 class Optimizer(Protocol):
-    """Contrat d'un optimiseur : ``optimize(f, dim, lb, ub, budget, seed, **kw) -> OptResult``.
+    """Contrat d'un optimiseur : ``(f, dim, lb, ub, budget, seed, **kw) -> OptResult``.
+
+    Noms imposés (pas de nom générique ``optimize``), tous avec cette signature :
+    ``loupgris.gwo.gwo_optimize``, ``loupgris.gwo.multipack_optimize``,
+    ``loupgris.baselines.pso_optimize``, ``loupgris.baselines.random_search``.
 
     - Minimisation de ``f : np.ndarray (dim,) -> float`` sur la boîte [lb, ub]^dim
       (lb, ub scalaires ou tableaux de taille dim).
@@ -83,12 +87,15 @@ class Controller(Protocol):
     energy : float
         Fraction de budget restante, dans [0, 1].
     stress : float
-        min(1, itérations sans gain / 10), dans [0, 1].
+        min(1, itérations sans gain / 10), dans [0, 1]. Un « gain » est une
+        amélioration du meilleur score strictement supérieure à
+        1e-8 * max(1, |meilleur|) (meilleur = meilleur score avant l'itération).
     distance : float
-        Distance moyenne des loups à l'alpha, normalisée. La normalisation
-        N'EST PAS fixée ici : c'est une décision de la phase 2, à choisir et
-        justifier avant d'écrire les règles floues. Attention : divisée par la
-        diagonale du domaine, cette distance reste souvent très petite.
+        Moyenne, sur tous les loups, de la distance euclidienne de chaque loup
+        à l'alpha de SA meute, divisée par la valeur de cette même moyenne à
+        la première itération (après l'initialisation), puis bornée à [0, 1]
+        (0 si la valeur initiale est nulle). La division par la diagonale du
+        domaine a été écartée : elle reste souvent très petite.
 
     Sorties
     -------
