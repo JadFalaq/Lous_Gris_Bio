@@ -22,7 +22,7 @@ Colonnes : I.C swarm & Multi, Explo & Exploit, Statistical test, Convergence.
 
 | Agent | Accepté si | Colonnes |
 |---|---|---|
-| controle | tests HMM contre énumération, ablation sur 30 graines | Contrôle des paramètres |
+| controle | HMM : test contre l'énumération brute sur un petit cas ET, sur données réelles (Latham), K = 2, 3, 4 comparés par vraisemblance hors échantillon et BIC ; ablation du contrôleur sur 30 graines, famille principale fixée avant exécution (`results/control/NOTES.md`) | Contrôle des paramètres |
 | supervise | test de non-fuite, références naïves battues ou non, dit clairement | Classification, Multiclass, Regression, Bias & Variance |
 | rl-edp | regret comparé à l'aléatoire et à l'oracle, solution analytique retrouvée | RL, EDP |
 
@@ -34,5 +34,6 @@ Colonnes : I.C swarm & Multi, Explo & Exploit, Statistical test, Convergence.
 
 Ensuite : mettre à jour la ligne du Google Sheet pour qu'elle décrive ce qui a vraiment été fait.
 
-## Données réelles (facultatif, avant la phase 2)
-Télécharger le jeu des loups d'Europe centrale (Dryad, doi:10.5061/dryad.cz8w9gjbt) dans data/ et vérifier la fréquence des relevés.
+## Données réelles (avant la phase 2)
+Placer dans data/ le jeu Latham Alberta Wolves (Movebank, doi:10.5441/001/1.7vr1k987, CC0, à citer) : `data/Latham Alberta Wolves.csv`. Vérifier la fréquence des relevés. Règles d'usage : voir CLAUDE.md, section « Données de mouvement réelles ».
+Le jeu d'Europe centrale (Dryad, doi:10.5061/dryad.cz8w9gjbt) n'est plus utilisé : positions arrondies au degré.
