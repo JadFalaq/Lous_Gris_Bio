@@ -31,13 +31,16 @@ Python 3.11+, numpy, scipy, pandas, scikit-learn, matplotlib, pytest. Toute autr
 - Données synthétiques étiquetées « SYNTHÉTIQUE » partout. Elles ne prouvent rien sur de vrais loups.
 - Biologie : la hiérarchie alpha/beta/delta est une abstraction algorithmique (Mech 1999 : une meute sauvage est une famille).
 
-## Données Dryad réelles (`data/`, doi:10.5061/dryad.cz8w9gjbt)
-- Positions arrondies au degré (espèce protégée) : aucune variable de mouvement (vitesse, pas, angle) à en tirer.
-- Usage autorisé : rythme des relevés, altitude, DOP.
-- Mouvement : trajectoires étiquetées « SYNTHÉTIQUE », au rythme d'échantillonnage calé sur le réel.
-- Format : dates en jour.mois.année (le README dit l'inverse), heures sans secondes, séparateur `;`, fins de ligne Windows, BOM dans `Trap_day.csv`.
-- Nettoyage : écarter les relevés antérieurs à la pose du collier et ceux avec DOP > 6.
-- Vérifier la date de pose des 19 colliers (`Trap_day.csv` n'a que 16 lignes, 29456 en double).
+## Données de mouvement réelles
+- Source : `data/Latham Alberta Wolves.csv` (Movebank, doi:10.5441/001/1.7vr1k987, CC0, à citer). Le jeu d'Europe centrale (Dryad) n'est plus utilisé.
+- Colonnes : wolf_id = `individual-local-identifier`, timestamp (UTC) = `timestamp`, lat = `location-lat`, lon = `location-long`. Qualité : `gps:dop`, `gps:fix-type`.
+- Variables et cibles calculées uniquement sur des intervalles de 2 h ± 15 min ; ne jamais enjamber une coupure.
+- Analyse principale avec tous les relevés ; analyse de sensibilité avec DOP <= 6.
+- Heure du jour en heure locale (America/Edmonton).
+- Angle de virage : signaler et traiter les pas très courts (bruit GPS).
+- HMM sur données réelles : « régimes de mouvement », K = 2, 3, 4 comparés par vraisemblance hors échantillon et BIC ; pas d'étiquettes traque/attaque.
+- Découpage temporel avec purge, et leave-one-wolf-out.
+- Données synthétiques réservées aux tests et à la vérification du HMM, toujours étiquetées « SYNTHÉTIQUE ».
 
 ## Organisation
 `loupgris/` (code), `tests/`, `experiments/run_<module>.py` (option `--quick`), `results/<module>/` (CSV, PNG, NOTES.md en français), `data/`.
