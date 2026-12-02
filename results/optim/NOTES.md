@@ -346,6 +346,28 @@ Tout ce qui suit (Friedman, comparaisons contre RS, autres paires, Holm local et
 - **MP-3x10-sansmig vs GWO** (1 meute de 30 vs 3 meutes indépendantes de 10 (itérations égales)) : MP-3x10-sansmig significativement meilleur (Holm global) sur 0 problème(s) [] ; significativement pire sur 0 [] ; non significatif sur 10.
 - **GWO-10 vs GWO** (taille de meute 10 vs 30 (budget égal, 3x plus d'itérations pour GWO-10)) : GWO-10 significativement meilleur (Holm global) sur 0 problème(s) [] ; significativement pire sur 0 [] ; non significatif sur 10.
 
+## Amplitude des décalages de la campagne (`shifts.csv`)
+
+Recalculés depuis `benchmarks.py` (aucun run). Pour chaque (fonction, graine) : norme ‖o‖₂ en % de la norme du vecteur des demi-largeurs (√D × demi-largeur), et max_j |o_j| en % de la demi-largeur. Rappel : o_j ~ U(−0,8 h, 0,8 h), donc ‖o‖ / ‖h‖ ≈ 0,8 / √3 ≈ 46 % en moyenne. Dans le diagnostic `diagnostic_decalage/`, toutes les coordonnées ont |o_j| = niveau × h : la norme ET le max valent exactement le niveau (0 %, 10 %, 25 %, 50 %, 75 %, 90 %).
+
+| fonction | mesure | médiane | q25 | q75 | min | max |
+|---|---|---|---|---|---|---|
+| sphere | ‖o‖ / ‖h‖ (%) | 43.5 | 39.4 | 46.5 | 22.8 | 54.3 |
+| sphere | max |o_j| / h (%) | 71.3 | 68.3 | 78.1 | 37.9 | 79.7 |
+| sphere | min |o_j| / h (%) | 7 | 2.9 | 10.7 | 0.2 | 16.4 |
+| rosenbrock | ‖o‖ / ‖h‖ (%) | 46.8 | 42 | 54.1 | 31.1 | 58.7 |
+| rosenbrock | max |o_j| / h (%) | 76.7 | 69.8 | 79.1 | 46.6 | 80 |
+| rosenbrock | min |o_j| / h (%) | 6.7 | 2.6 | 12.9 | 0.2 | 29.8 |
+| rastrigin | ‖o‖ / ‖h‖ (%) | 42.7 | 39.4 | 47.5 | 33.7 | 55.7 |
+| rastrigin | max |o_j| / h (%) | 71.9 | 66.8 | 75.4 | 56.2 | 79.4 |
+| rastrigin | min |o_j| / h (%) | 4.5 | 2.1 | 6.8 | 0.4 | 31 |
+| ackley | ‖o‖ / ‖h‖ (%) | 45 | 41.2 | 51.7 | 34.4 | 57.7 |
+| ackley | max |o_j| / h (%) | 75.4 | 71.2 | 78.7 | 53.2 | 79.9 |
+| ackley | min |o_j| / h (%) | 5.4 | 3.1 | 10.5 | 0.1 | 29.4 |
+| griewank | ‖o‖ / ‖h‖ (%) | 45.7 | 42 | 51.9 | 32.1 | 57 |
+| griewank | max |o_j| / h (%) | 74.9 | 68.8 | 77.4 | 54.7 | 79.4 |
+| griewank | min |o_j| / h (%) | 4.4 | 2.3 | 10.8 | 0.2 | 27.6 |
+
 ## Biais vers l'origine (Niu et al. 2019)
 
 λ = <best_x − x*, −x*> / ||x*||² : fraction du segment x* → 0 parcourue par la solution finale (0 : sur l'optimum ; > 0 : du côté de l'origine ; non défini si x* = 0). À comparer à la ligne RS (recherche aléatoire, sans dynamique) : le domaine étant centré sur 0, λ > 0 est attendu même sans biais. Sur Rosenbrock, λ reflète surtout la vallée x_(j+1) ≈ x_j². Comparaison descriptive, post hoc (pas de test supplémentaire).
@@ -388,31 +410,36 @@ Tout ce qui suit (Friedman, comparaisons contre RS, autres paires, Holm local et
 ## Analyse (rédigée à la main, révisée après relecture)
 
 Chiffres tirés de `synthese.csv`, `echecs_par_graine.csv`, `comparaisons_principales.csv`,
-`tests_statistiques.csv`, `biais_origine.csv`, `runs_par_graine.csv` et `diagnostic_decalage/`.
+`tests_statistiques.csv`, `biais_origine.csv`, `runs_par_graine.csv`, `shifts.csv`,
+`sphere_dec_coordonnee_dominante.csv`, `diagnostic_decalage/` et `diagnostics/`. Les scripts de diagnostic sont
+décrits dans `experiments/diagnostics/README.md`.
 **SYNTHÉTIQUE** : 5 fonctions de test en dimension 10, un seul budget. Rien ne se généralise au-delà de ce banc,
 et rien ne concerne de vrais loups.
 
 ### 0. Statut des résultats et seuil d'échec
 - **Seuil qui définit un échec, fixé AVANT la campagne** : erreur finale f(best_x) − f* **> 1e-6 pour sphere**,
   **> 1e-2 pour rosenbrock, rastrigin, ackley, griewank**. Ce sont les niveaux de précision fixés de CEC 2005
-  (Suganthan et al. 2005 : 1e-6 pour F1-F5, 1e-2 pour F6-F25). Seul un run de contrôle d'implémentation (GWO, graine 0)
-  a précédé la campagne.
+  (Suganthan et al. 2005 : 1e-6 pour F1-F5, 1e-2 pour F6-F25).
 - **Confirmatoire au sens faible** : les 40 comparaisons principales (section « Comparaisons principales »,
   Holm sur 40). Ces comparaisons figuraient au plan initial, mais la famille de 40 a été désignée comme principale
   APRÈS avoir vu les résultats. Ce n'est donc pas un plan pré-enregistré.
 - **Exploratoire** : tout le reste, soit les 112 tests (Friedman, comparaisons contre RS, Holm local et global), les
   modes d'échec, λ, les comptages de coordonnées (*post hoc*) et le diagnostic du décalage (`diagnostic_decalage/`).
 - Durées mesurées : la campagne complète a pris 851,2 s de temps réel (14 min 19 s avec 8 processus ; journal du
-  second calcul, identique au premier qui avait pris 862,3 s). Le diagnostic a pris 54,4 s. Le présent fichier a été
-  régénéré par `--reanalyse` sans nouveau run, et les CSV sont identiques à ceux de la campagne.
+  second calcul, identique au premier qui avait pris 862,3 s). Le diagnostic du décalage à 6 niveaux a pris 108,1 s
+  (360 runs). Le présent fichier a été régénéré par `--reanalyse` sans nouveau run, et les CSV de la campagne sont
+  identiques à ceux du commit de la phase 1.
 
 ### 1. Écart assumé à GWO.m (guides alpha, beta, delta)
 Les guides sont les trois meilleures solutions **distinctes** trouvées depuis le début par la meute (mémoire
 élitiste), mises à jour après l'évaluation de toute la meute. GWO.m les met à jour loup par loup avec trois tests
 successifs et ne décale pas l'ancien alpha vers beta quand un nouvel alpha est trouvé. Raison du choix : suivre le
 texte de Mirjalili 2014 (« the first three best solutions obtained so far ») et garder trois guides distincts.
-Cet écart **n'explique pas** l'échec sur les fonctions décalées : la transcription littérale de GWO.m écrite par le
-relecteur échoue aussi sur sphere décalée (8 graines sur 8). Un test compare désormais notre GWO, pas à pas, à une
+Cet écart **n'explique pas** l'échec sur les fonctions décalées. La transcription littérale de GWO.m écrite par le
+relecteur (`tests/reference/gwo_mirjalili.py`) échoue aussi sur sphere décalée, graines 0 à 7
+(`diagnostics/gwo_reference_sphere_dec.csv`, produit par `experiments/diagnostics/gwo_invariant.py`) :
+- version scalaire : 8 sur 8, dont 4,3e-3, 8,08 et 6,1e-4 pour les graines 0 à 2 ;
+- version vectorisée : 8 sur 8. Un test compare désormais notre GWO, pas à pas, à une
 transcription indépendante des équations (`tests/test_optim.py::test_gwo_matches_literal_reference`).
 
 ### 2. Constat principal : le GWO excelle quand l'optimum est en 0, pas ailleurs
@@ -424,17 +451,43 @@ transcription indépendante des équations (`tests/test_optim.py::test_gwo_match
   ackley et griewank décalés (5 problèmes, r de +0,82 à +1) ; **GWO meilleur** sur rastrigin et griewank non décalés
   (r = −1 et −0,99) ; pas de différence démontrée sur sphere et ackley non décalés (égalités au plancher 1e-8) ni sur
   rastrigin décalé (p = 0,21).
-- Diagnostic exploratoire (`diagnostic_decalage/`, sphere, 30 graines) : l'erreur finale médiane du GWO passe de
-  0 (optimum en 0) à 1,5e-5, 8,7e-5 puis 3,7e-4 quand |o_j| vaut 10, 25 puis 50 % de la demi-largeur. Le GWO échoue
-  sur 30/30 graines dès 10 %, alors que le PSO a 0 échec sur 30 à tous les niveaux. La racine de l'erreur croît à
-  peu près proportionnellement au décalage : rapports 2,4 et 5,0 pour des décalages 2,5 et 5 fois plus grands.
-  C'est une observation, pas un test.
+- **Diagnostic exploratoire** (`diagnostic_decalage/`, sphere, 30 graines, toutes les coordonnées à |o_j| = niveau
+  × demi-largeur ; Wilcoxon avec Holm sur 6 niveaux) :
+  - Erreur finale médiane du GWO : 0 (optimum en 0), puis 1,5e-5, 8,7e-5, 3,7e-4, 9,5e-4 et 1,0e-3 aux niveaux 10,
+    25, 50, 75 et 90 %. Le GWO échoue sur 30/30 graines dès 10 %.
+  - Jusqu'à 50 %, la racine de l'erreur croît à peu près proportionnellement au décalage : rapports 2,4 et 5,0 pour
+    des décalages 2,5 et 5 fois plus grands. Au-delà, la croissance ralentit : rapports 8,0 et 8,2 pour 7,5 et 9 fois.
+  - PSO : 0 échec jusqu'à 50 %, puis 11/30 à 75 % et 26/30 à 90 %. **Ces 37 échecs PSO sont tous l'artefact de
+    bord** : au moins une coordonnée collée à ±100, et l'erreur vaut exactement n_bord × (100 − |o_j|)². C'est pourquoi
+    le GWO « bat » le PSO à 90 % (26 graines sur 30, p Holm = 2,4e-7) ; à 75 %, pas de différence (p = 0,39).
+  - Ce sont des observations, pas des tests confirmatoires.
+- **Le diagnostic n'explique pas l'ampleur des échecs de la campagne** (`shifts.csv`, section « Amplitude des
+  décalages » ci-dessus) :
+  - Sur sphere, la norme du décalage de la campagne vaut ‖o‖ / ‖h‖ = 43,5 % en médiane [39,4 ; 46,5], entre 22,8 et
+    54,3 %. Elle est donc comparable au niveau 50 % du diagnostic.
+  - Pourtant, l'erreur GWO de la campagne sur sphere décalée (médiane 0,19, q75 12,3, max 143) est **bien plus
+    grande** que celle du diagnostic à 50 % (médiane 3,7e-4, max 1,2e-3), et même qu'à 90 % (max 2,6e-3).
+  - La relation « racine de l'erreur ∝ décalage » ne vaut que pour des décalages de **même amplitude sur toutes les
+    coordonnées** ; elle ne se transpose pas à la campagne.
+  - **Hypothèse** (*post hoc*, exploratoire, `sphere_dec_coordonnee_dominante.csv`) : dans la campagne, o_j est tiré
+    indépendamment par coordonnée, et une coordonnée a souvent un optimum proche de 0 sans y être. Sur sphere, min_j
+    |o_j| / h vaut 7 % en médiane, et 0,2 % au minimum. Une telle coordonnée resterait capturée près de 0. Indices :
+    - l'erreur GWO est corrélée à min_j |o_j| (Spearman −0,59, p = 6e-4, n = 30 ; MP-3x10 : −0,53, p = 3e-3) ;
+    - en médiane, 83 % de l'erreur GWO tient à une seule coordonnée, dont |o_j| ne vaut que 8,5 % de h ;
+    - dans les 14 runs GWO dont l'erreur dépasse 1, cette coordonnée finit près de 0 (frac_vers_0 médian 1,03 ;
+      |x_j| ≤ 1,7 dans 13 runs sur 14, 4,3 dans le dernier), alors que |o_j| est compris entre 0,2 et 10,8.
+    - Le diagnostic, où toutes les coordonnées ont la même amplitude non nulle, ne contient jamais cette
+      configuration.
+    - Ce n'est qu'une corrélation sur 30 graines. Un diagnostic dédié, faisant varier min_j |o_j| à norme fixée, serait
+      nécessaire pour le tester.
 - **Hypothèse** (non démontrée) sur le mécanisme : dans D = |C·L − X|, C multiplie les coordonnées absolues du
   guide. Le pas de recherche contient donc un terme proportionnel à |L|, qui ne s'annule que si L ≈ 0. Deux éléments
   appuient cette hypothèse sans la prouver :
-  - une variante invariante par translation, avec D = |C·(L − X)|, testée par le relecteur, réussit sphere décalée
-    (erreurs de 1e-19 à 2,5e-7, graines 0 à 5) ;
-  - dans le diagnostic, l'erreur résiduelle croît avec |o|.
+  - une variante invariante par translation, avec D = |C·(L − X)| (`experiments/diagnostics/gwo_invariant.py`),
+    réussit sphere décalée : erreurs de 1,4e-19 à 2,5e-7 sur les graines 0 à 5, et ≤ 2,5e-7 sur les graines 0 à 7
+    (`diagnostics/gwo_reference_sphere_dec.csv`) ;
+  - dans le diagnostic, l'erreur résiduelle croît avec |o| ;
+  - dans la campagne, l'erreur semble se concentrer sur des coordonnées dont l'optimum est proche de 0 (ci-dessus).
   Le constat de Niu et al. (2019) est reproduit sur ce banc.
 
 ### 3. Rosenbrock : échecs graine par graine (seuil 1e-2)
@@ -470,11 +523,13 @@ transcription indépendante des équations (`tests/test_optim.py::test_gwo_match
   - **2 relevant d'un artefact de bord** : graine 28 (1,32e5), dernière coordonnée collée à −30, sans gain depuis
     10,5 % du budget (t_dernier_gain = 0,105) ; graine 20 (28,5), dernière coordonnée collée à +30
     (t_dernier_gain = 0,081).
-  - Avec un bord réfléchissant (script `pso_bord.py` du relecteur, relancé par moi), ces deux graines donnent 3,99
-    et 4,0. Avec un écrêtage qui garde la vitesse, l'échec persiste (1,55e5 et 1,32e5).
+  - Avec un bord réfléchissant (`experiments/diagnostics/pso_bord.py`, script du relecteur intégré au dépôt ;
+    sortie `diagnostics/pso_bord.csv`), ces deux graines donnent 3,99 et 4,0. Avec un écrêtage qui garde la vitesse,
+    l'échec persiste (1,55e5 et 1,32e5).
   - Le PSO de la campagne n'a **pas** été modifié. Cet artefact ne pénalise que le PSO : il rend la comparaison
     prudente pour les conclusions « PSO meilleur », qui restent valides. 4 runs PSO sur rastrigin décalé ont aussi une
-    coordonnée au bord (graines 4, 17, 19, 23).
+    coordonnée au bord (graines 4, 17, 19, 23). Le même artefact explique les 37 échecs PSO du diagnostic aux
+    niveaux 75 et 90 % (§2).
 
 ### 4. Autres échecs notables
 - PSO, convergence prématurée systématique sur rastrigin (29/30 non décalé, 30/30 décalé ; distance ≈ 1e-10 à
@@ -516,7 +571,9 @@ Comparaisons principales, Holm sur 40 :
 ### 7. Biais vers l'origine : ce qui est établi et ce qui ne l'est pas
 - **Établi sur ce banc** : la performance du GWO se dégrade fortement dès que l'optimum quitte 0. C'est vrai sur les
   5 fonctions de la campagne et, dans le diagnostic sur sphere, de façon monotone avec l'amplitude du décalage. Le PSO
-  n'a pas cette dégradation.
+  n'a pas cette dégradation, sauf quand l'optimum est proche du bord (75 et 90 % dans le diagnostic), à cause de son
+  bord absorbant. L'ampleur des échecs GWO de la campagne n'est pas expliquée par la seule amplitude du décalage
+  (§2).
 - **λ (position finale)** : il faut le comparer à la recherche aléatoire, ligne de base non biaisée par la dynamique.
   Pour RS, λ médian vaut 0,125 sur rastrigin décalé et 0,059 sur rosenbrock décalé (`biais_origine.csv`) : le
   domaine étant centré sur 0, un point quelconque est en moyenne « plus près » de l'origine que l'optimum décalé.
@@ -530,8 +587,13 @@ Comparaisons principales, Holm sur 40 :
 
 ### 8. Limites
 - Une seule dimension (D = 10) et un seul budget (1e5). Cinq fonctions classiques, sans rotation.
-- PSO en gbest avec bord absorbant par écrêtage : artefact démontré sur 2 graines de rosenbrock décalé (§3). La
-  topologie en anneau est implémentée mais pas évaluée.
+- PSO en gbest avec bord absorbant par écrêtage : artefact démontré sur 2 graines de rosenbrock décalé (§3) et sur
+  les 37 échecs du diagnostic à 75 et 90 % (§2). La topologie en anneau est implémentée mais pas évaluée.
+- Le diagnostic du décalage met toutes les coordonnées à la même amplitude. Il ne reproduit pas la structure des
+  décalages de la campagne et n'en explique pas l'ampleur. L'hypothèse de la coordonnée proche de 0 (§2) repose sur
+  une corrélation post hoc sur 30 graines et n'a pas été testée par un protocole dédié.
+- Les scripts du relecteur (`experiments/diagnostics/`, `tests/reference/`) sont des diagnostics : la variante
+  invariante par translation n'est pas un algorithme du projet et n'a pas été évaluée sur la campagne.
 - Paramètres du multi-meutes (3 × 10, 10 %, toutes les 10 itérations) non réglés et non explorés : l'absence d'effet
   de la migration ne vaut que pour ce réglage.
 - La famille des 40 comparaisons principales a été désignée après avoir vu les résultats. Les seuils d'échec CEC sont

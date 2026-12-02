@@ -6,7 +6,7 @@ Usage :
     .venv/bin/python experiments/run_optim.py --reanalyse    # recalcule tables, tests,
         # figures et NOTES depuis results/optim/runs_par_graine.csv (aucun run)
     .venv/bin/python experiments/run_optim.py --diagnostic [--quick]
-        # diagnostic EXPLORATOIRE : sphere, optimum à 0/10/25/50 % de la demi-largeur
+        # diagnostic EXPLORATOIRE : sphere, optimum à 0/10/25/50/75/90 % de la demi-largeur
 
 Protocole complet (fixé AVANT d'exécuter la campagne) :
 - dimension D = 10 et budget = 10 000 * D = 100 000 évaluations par run,
@@ -65,7 +65,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
 from loupgris.baselines import pso_optimize, random_search  # noqa: E402
-from loupgris.benchmarks import FUNCTIONS, Benchmark, make_benchmark  # noqa: E402
+from loupgris.benchmarks import DOMAINS, FUNCTIONS, Benchmark, make_benchmark, shift_vector  # noqa: E402
 from loupgris.gwo import gwo_optimize, multipack_optimize  # noqa: E402
 from loupgris.stats import StatLedger, friedman, holm, wilcoxon_paired  # noqa: E402
 
@@ -103,7 +103,7 @@ ABLATION_CONTRASTS = [
 # Famille principale (désignée après lecture des résultats, cf. docstring).
 MAIN_COMPARISONS = [("GWO", "PSO"), ("MP-3x10", "GWO"), ("MP-3x10", "MP-3x10-sansmig"), ("GWO-10", "GWO")]
 # Diagnostic exploratoire du décalage.
-DIAG_LEVELS = [0.0, 0.10, 0.25, 0.50]   # |o_j| = niveau x demi-largeur du domaine
+DIAG_LEVELS = [0.0, 0.10, 0.25, 0.50, 0.75, 0.90]   # |o_j| = niveau x demi-largeur du domaine
 DIAG_STREAM = 31415                      # flux dédié aux signes de o (distinct des algorithmes)
 DIAG_ALGOS = ["GWO", "PSO"]
 COLORS = {"GWO": "#1f77b4", "MP-3x10": "#d62728", "PSO": "#2ca02c", "RS": "#7f7f7f",
@@ -267,6 +267,47 @@ def bias_table(df: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def shifts_table(seeds: list[int]) -> pd.DataFrame:
+    """Vecteurs de décalage de la campagne, recalculés depuis benchmarks.py (aucun run)."""
+    rows = []
+    for fn in FUNCTIONS:
+        lb, ub = DOMAINS[fn]
+        hw = (ub - lb) / 2.0
+        for s in seeds:
+            o = shift_vector(fn, DIM, s)
+            r = {"fonction": fn, "graine": s}
+            r.update({f"o_{j}": float(v) for j, v in enumerate(o)})
+            r.update({"demi_largeur": hw, "norme_o": float(np.linalg.norm(o)),
+                      "norme_o_pct_norme_demi_largeur": float(np.linalg.norm(o) / (hw * np.sqrt(DIM)) * 100),
+                      "max_abs_o_pct_demi_largeur": float(np.abs(o).max() / hw * 100),
+                      "min_abs_o_pct_demi_largeur": float(np.abs(o).min() / hw * 100)})
+            rows.append(r)
+    return pd.DataFrame(rows)
+
+
+def dominant_coord_table(df: pd.DataFrame) -> pd.DataFrame:
+    """POST HOC, descriptif (aucun run) : sur sphere décalée, coordonnée qui porte le plus d'erreur.
+
+    Pour chaque run : j* = argmax_j |x_j − o_j| ; part de l'erreur portée par j* ;
+    |o_j*| et min_j |o_j| en % de la demi-largeur ; frac_vers_0 = (o_j* − x_j*) / o_j*
+    (0 : sur l'optimum, 1 : en 0, entre les deux : entre o_j* et 0).
+    """
+    rows = []
+    hw = (DOMAINS["sphere"][1] - DOMAINS["sphere"][0]) / 2.0
+    for _, r in df[df.probleme == problem_label("sphere", True)].iterrows():
+        o = shift_vector("sphere", DIM, int(r.graine))
+        x = np.array([float(t) for t in r.best_x.split()])
+        res = (x - o) ** 2
+        j = int(np.argmax(res))
+        rows.append({"algo": r.algo, "graine": int(r.graine), "erreur": r.erreur,
+                     "min_abs_o_pct": float(np.abs(o).min() / hw * 100),
+                     "j_dominant": j, "o_j": float(o[j]), "x_j": float(x[j]),
+                     "abs_o_j_pct": float(abs(o[j]) / hw * 100),
+                     "part_erreur_j": float(res[j] / res.sum()) if res.sum() > 0 else np.nan,
+                     "frac_vers_0": float((o[j] - x[j]) / o[j])})
+    return pd.DataFrame(rows)
+
+
 def main_comparisons(df: pd.DataFrame, problems: list[str]) -> pd.DataFrame:
     """40 Wilcoxon appariés (Pratt) de la famille principale, Holm sur ces 40."""
     rows = []
@@ -366,7 +407,8 @@ def md_table(df: pd.DataFrame) -> str:
     return "\n".join(out)
 
 
-def write_notes(out: Path, df, summ, tab, fr, fails, bias, led, budget, seeds, durations, quick, comps) -> None:
+def write_notes(out: Path, df, summ, tab, fr, fails, bias, led, budget, seeds, durations, quick, comps,
+                shifts) -> None:
     old = (out / "NOTES.md").read_text(encoding="utf-8") if (out / "NOTES.md").exists() else ""
     manual = old.split(MARKER, 1)[1] if MARKER in old else "\n\n(analyse à rédiger après lecture des résultats)\n"
     L = []
@@ -499,6 +541,23 @@ def write_notes(out: Path, df, summ, tab, fr, fails, bias, led, budget, seeds, d
                  f"non significatif sur {len(sub) - len(better) - len(worse)}.")
     L.append("")
 
+    L.append("## Amplitude des décalages de la campagne (`shifts.csv`)\n")
+    L.append("Recalculés depuis `benchmarks.py` (aucun run). Pour chaque (fonction, graine) : norme ‖o‖₂ en % de la "
+             "norme du vecteur des demi-largeurs (√D × demi-largeur), et max_j |o_j| en % de la demi-largeur. "
+             "Rappel : o_j ~ U(−0,8 h, 0,8 h), donc ‖o‖ / ‖h‖ ≈ 0,8 / √3 ≈ 46 % en moyenne. Dans le diagnostic "
+             "`diagnostic_decalage/`, toutes les coordonnées ont |o_j| = niveau × h : la norme ET le max valent "
+             f"exactement le niveau ({', '.join(f'{int(round(v * 100))} %' for v in DIAG_LEVELS)}).\n")
+    rows = []
+    for fn, g in shifts.groupby("fonction", sort=False):
+        for col, lab in (("norme_o_pct_norme_demi_largeur", "‖o‖ / ‖h‖ (%)"),
+                         ("max_abs_o_pct_demi_largeur", "max |o_j| / h (%)"),
+                         ("min_abs_o_pct_demi_largeur", "min |o_j| / h (%)")):
+            v = g[col]
+            rows.append({"fonction": fn, "mesure": lab, "médiane": round(v.median(), 1),
+                         "q25": round(v.quantile(0.25), 1), "q75": round(v.quantile(0.75), 1),
+                         "min": round(v.min(), 1), "max": round(v.max(), 1)})
+    L.append(md_table(pd.DataFrame(rows)) + "\n")
+
     L.append("## Biais vers l'origine (Niu et al. 2019)\n")
     L.append("λ = <best_x − x*, −x*> / ||x*||² : fraction du segment x* → 0 parcourue par la solution finale "
              "(0 : sur l'optimum ; > 0 : du côté de l'origine ; non défini si x* = 0). À comparer à la ligne RS "
@@ -566,7 +625,7 @@ def run_diagnostic(quick: bool, workers: int) -> None:
                       "graines_GWO_gagne": int((A < B).sum()), "graines_PSO_gagne": int((A > B).sum()),
                       "graines_egalite": int((A == B).sum())})
     wt = pd.DataFrame(wrows)
-    wt["p_holm4"] = holm(wt.p.to_numpy())
+    wt["p_holm_niveaux"] = holm(wt.p.to_numpy())
     wt.to_csv(out / "wilcoxon.csv", index=False)
 
     fig, ax = plt.subplots(figsize=(6.5, 4.2))
@@ -594,15 +653,23 @@ def run_diagnostic(quick: bool, workers: int) -> None:
          "**SYNTHÉTIQUE** (fonction de test) et **EXPLORATOIRE** : diagnostic ajouté après la campagne, "
          "à la demande de la relecture, pour voir comment l'erreur du GWO évolue quand l'optimum s'éloigne de 0. "
          "Aucun lien avec de vrais loups.\n",
+         *(["> **MODE --quick : aucune conclusion.** 3 graines et budget de 3000, uniquement pour vérifier que "
+            "le diagnostic tourne.\n"] if quick else []),
          "## Protocole\n",
          f"- sphere, D = {DIM}, domaine [-100, 100]^D (celui de la campagne), budget {budget}, "
          f"{len(seeds)} graines, GWO (1 meute de 30) et PSO (constriction, gbest), paramètres de la campagne.",
-         "- Optimum o avec |o_j| = niveau × 100 pour TOUTES les coordonnées, niveaux 0, 10, 25 et 50 % ; "
+         f"- Optimum o avec |o_j| = niveau × 100 pour TOUTES les coordonnées, niveaux "
+         f"{', '.join(f'{int(round(v * 100))}' for v in DIAG_LEVELS)} % ; "
          f"signes tirés par `default_rng((graine, {DIAG_STREAM}))`, flux distinct de celui des algorithmes, "
          "identiques pour GWO et PSO et pour tous les niveaux à graine égale (seule l'amplitude varie). Choix : "
          "toutes les coordonnées au même |o_j| pour que le niveau soit la seule variable.",
          "- Échec : erreur > 1e-6 (seuil sphere de la campagne, CEC 2005). Wilcoxon apparié GWO vs PSO par niveau "
-         "(Pratt, erreur avec plancher 1e-8), Holm sur ces 4 tests ; r < 0 : GWO meilleur.",
+         f"(Pratt, erreur avec plancher 1e-8), Holm sur ces {len(DIAG_LEVELS)} tests (exploratoire) ; r < 0 : GWO "
+         "meilleur.",
+         "- Comparaison avec la campagne : dans la campagne, o_j ~ U(−0,8 h, 0,8 h) indépendamment par coordonnée "
+         "(voir `../shifts.csv` et la section « Amplitude des décalages » de `../NOTES.md`) ; ici toutes les "
+         "coordonnées ont la même amplitude. Ce diagnostic ne contient donc jamais de coordonnée dont l'optimum "
+         "est proche de 0 sans y être.",
          f"- Durée : {total:.1f} s de temps réel ({workers} processus), {len(df)} runs.\n",
          "## Erreur finale\n"]
     sy = syn.copy()
@@ -626,6 +693,9 @@ def analyse_and_write(out: Path, df: pd.DataFrame, cq: pd.DataFrame, budget: int
     fails = failures_table(df)
     bias = bias_table(df)
     comps = main_comparisons(df, problems)
+    shifts = shifts_table(seeds)
+    shifts.to_csv(out / "shifts.csv", index=False)
+    dominant_coord_table(df).to_csv(out / "sphere_dec_coordonnee_dominante.csv", index=False)
 
     summ.to_csv(out / "synthese.csv", index=False)
     tab.to_csv(out / "tests_statistiques.csv", index=False)
@@ -643,7 +713,7 @@ def analyse_and_write(out: Path, df: pd.DataFrame, cq: pd.DataFrame, budget: int
                          f"{tag} - ablation multi-meutes, D={DIM}, budget={budget}, {len(seeds)} graines")
     for fn in FUNCTIONS:
         plot_per_seed(df, fn, out / f"par_graine_{fn}.png")
-    write_notes(out, df, summ, tab, fr, fails, bias, led, budget, seeds, durations, quick, comps)
+    write_notes(out, df, summ, tab, fr, fails, bias, led, budget, seeds, durations, quick, comps, shifts)
     return led, tab, comps
 
 

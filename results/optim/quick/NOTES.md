@@ -19,7 +19,7 @@
 
 ## Durées mesurées
 
-- Campagne : 3.0 s de temps réel (8 processus), 180 runs, durée médiane d'un run 0.09 s (max 0.15 s).
+- Ce fichier a été régénéré par `--reanalyse` depuis `runs_par_graine.csv` (aucun nouveau run). 180 runs ; somme des durées des runs 30 s, durée médiane d'un run 0.13 s (max 0.52 s). La durée murale de la campagne n'est pas stockée dans les CSV (voir l'analyse manuelle).
 
 ## Erreur finale : médiane [q25 ; q75] et échecs sur 3 graines
 
@@ -338,6 +338,28 @@ Tout ce qui suit (Friedman, comparaisons contre RS, autres paires, Holm local et
 - **MP-3x10 vs MP-3x10-sansmig** (effet de la migration (meutes de 10, itérations égales)) : MP-3x10 significativement meilleur (Holm global) sur 0 problème(s) [] ; significativement pire sur 0 [] ; non significatif sur 10.
 - **MP-3x10-sansmig vs GWO** (1 meute de 30 vs 3 meutes indépendantes de 10 (itérations égales)) : MP-3x10-sansmig significativement meilleur (Holm global) sur 0 problème(s) [] ; significativement pire sur 0 [] ; non significatif sur 10.
 - **GWO-10 vs GWO** (taille de meute 10 vs 30 (budget égal, 3x plus d'itérations pour GWO-10)) : GWO-10 significativement meilleur (Holm global) sur 0 problème(s) [] ; significativement pire sur 0 [] ; non significatif sur 10.
+
+## Amplitude des décalages de la campagne (`shifts.csv`)
+
+Recalculés depuis `benchmarks.py` (aucun run). Pour chaque (fonction, graine) : norme ‖o‖₂ en % de la norme du vecteur des demi-largeurs (√D × demi-largeur), et max_j |o_j| en % de la demi-largeur. Rappel : o_j ~ U(−0,8 h, 0,8 h), donc ‖o‖ / ‖h‖ ≈ 0,8 / √3 ≈ 46 % en moyenne. Dans le diagnostic `diagnostic_decalage/`, toutes les coordonnées ont |o_j| = niveau × h : la norme ET le max valent exactement le niveau (0 %, 10 %, 25 %, 50 %, 75 %, 90 %).
+
+| fonction | mesure | médiane | q25 | q75 | min | max |
+|---|---|---|---|---|---|---|
+| sphere | ‖o‖ / ‖h‖ (%) | 40.9 | 35.9 | 44.3 | 30.9 | 47.6 |
+| sphere | max |o_j| / h (%) | 70 | 67.3 | 74 | 64.7 | 78 |
+| sphere | min |o_j| / h (%) | 11 | 6.9 | 12 | 2.8 | 13 |
+| rosenbrock | ‖o‖ / ‖h‖ (%) | 48 | 46.6 | 53.3 | 45.2 | 58.7 |
+| rosenbrock | max |o_j| / h (%) | 79.3 | 77.9 | 79.5 | 76.6 | 79.8 |
+| rosenbrock | min |o_j| / h (%) | 14 | 8.8 | 14.1 | 3.6 | 14.2 |
+| rastrigin | ‖o‖ / ‖h‖ (%) | 42.4 | 38.1 | 43.3 | 33.7 | 44.2 |
+| rastrigin | max |o_j| / h (%) | 65.8 | 61 | 69.1 | 56.2 | 72.3 |
+| rastrigin | min |o_j| / h (%) | 6.7 | 4.4 | 11 | 2.1 | 15.3 |
+| ackley | ‖o‖ / ‖h‖ (%) | 44 | 41.3 | 50 | 38.7 | 56 |
+| ackley | max |o_j| / h (%) | 78 | 74.6 | 78.5 | 71.2 | 79 |
+| ackley | min |o_j| / h (%) | 5.7 | 4.6 | 6 | 3.6 | 6.2 |
+| griewank | ‖o‖ / ‖h‖ (%) | 45 | 41.6 | 49.3 | 38.2 | 53.6 |
+| griewank | max |o_j| / h (%) | 74.7 | 70.6 | 75.8 | 66.6 | 76.9 |
+| griewank | min |o_j| / h (%) | 6.3 | 5.8 | 8.6 | 5.4 | 10.9 |
 
 ## Biais vers l'origine (Niu et al. 2019)
 

@@ -24,8 +24,9 @@ Choix d'implémentation (documentés) :
   solutions déjà vues. Raison : suivre le texte de l'article plutôt qu'un
   détail du code, et garder trois guides distincts. Cet écart n'explique pas
   l'échec sur les fonctions décalées : une transcription littérale de GWO.m
-  (script du relecteur, phase 1) échoue de la même façon sur sphere décalée
-  (8 graines sur 8). Meute de moins de 3 loups : guides manquants = copie du
+  (tests/reference/gwo_mirjalili.py, écrite par le relecteur) échoue de la
+  même façon sur sphere décalée (graines 0 à 7 : 8 sur 8 en version scalaire
+  et en version vectorisée ; results/optim/diagnostics/gwo_reference_sphere_dec.csv). Meute de moins de 3 loups : guides manquants = copie du
   dernier guide trouvé.
 - Convention de tirage (fixée, testée contre une transcription de référence
   dans tests/test_optim.py) : X0 = rng.uniform(lb, ub, (N, dim)) ; puis à
