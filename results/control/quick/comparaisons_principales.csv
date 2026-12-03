@@ -1,0 +1,31 @@
+comparaison,A,B,probleme,n,n_paires_non_egales,p_brute,r_signe,sens,graines_gagnees_A,graines_gagnees_B,egalites,mediane_A,mediane_B,echecs_A,echecs_B,p_holm_30,significatif_holm
+GWO linéaire vs Flou,GWO linéaire,Flou,sphere_nondec,3,3,0.25,-1.0,A meilleure,3,0,0,1.0588564076220202e-06,1.6158751143836906e-05,2,3,1.0,False
+GWO linéaire vs Flou,GWO linéaire,Flou,rosenbrock_nondec,3,3,0.5,0.6666666666666666,B meilleure,1,2,0,7.698079352871334,7.329115877054825,3,3,1.0,False
+GWO linéaire vs Flou,GWO linéaire,Flou,rastrigin_nondec,3,3,0.75,-0.3333333333333333,A meilleure,2,1,0,7.5108109862346115,18.212566341888472,3,3,1.0,False
+GWO linéaire vs Flou,GWO linéaire,Flou,ackley_nondec,3,3,0.25,-1.0,A meilleure,3,0,0,0.00021623696759220934,0.0009733850283506484,0,0,1.0,False
+GWO linéaire vs Flou,GWO linéaire,Flou,griewank_nondec,3,3,0.5,-0.6666666666666666,A meilleure,2,1,0,0.057243820947017326,0.25556463710709404,3,3,1.0,False
+GWO linéaire vs Flou,GWO linéaire,Flou,sphere_dec,3,3,0.25,-1.0,A meilleure,3,0,0,7.238707137230878,161.18257737247495,3,3,1.0,False
+GWO linéaire vs Flou,GWO linéaire,Flou,rosenbrock_dec,3,3,0.25,-1.0,A meilleure,3,0,0,136.7170545258806,519.7675094925428,3,3,1.0,False
+GWO linéaire vs Flou,GWO linéaire,Flou,rastrigin_dec,3,3,0.75,-0.3333333333333333,A meilleure,2,1,0,19.85312509316884,20.524031316193724,3,3,1.0,False
+GWO linéaire vs Flou,GWO linéaire,Flou,ackley_dec,3,3,0.5,-0.6666666666666666,A meilleure,2,1,0,1.9220450211098306,5.386265254213422,3,3,1.0,False
+GWO linéaire vs Flou,GWO linéaire,Flou,griewank_dec,3,3,0.25,-1.0,A meilleure,3,0,0,1.0894066718818618,1.5745354962000877,3,3,1.0,False
+GWO linéaire vs HMM + flou,GWO linéaire,HMM + flou,sphere_nondec,3,3,0.75,0.3333333333333333,B meilleure,1,2,0,1.0588564076220202e-06,4.0696026210880774e-08,2,1,1.0,False
+GWO linéaire vs HMM + flou,GWO linéaire,HMM + flou,rosenbrock_nondec,3,3,0.5,0.6666666666666666,B meilleure,1,2,0,7.698079352871334,7.30000122785194,3,3,1.0,False
+GWO linéaire vs HMM + flou,GWO linéaire,HMM + flou,rastrigin_nondec,3,3,1.0,0.0,aucun,2,1,0,7.5108109862346115,31.1309972318193,3,3,1.0,False
+GWO linéaire vs HMM + flou,GWO linéaire,HMM + flou,ackley_nondec,3,3,0.5,0.6666666666666666,B meilleure,1,2,0,0.00021623696759220934,8.426931520677527e-05,0,0,1.0,False
+GWO linéaire vs HMM + flou,GWO linéaire,HMM + flou,griewank_nondec,3,3,0.5,-0.6666666666666666,A meilleure,2,1,0,0.057243820947017326,0.2554769346693926,3,3,1.0,False
+GWO linéaire vs HMM + flou,GWO linéaire,HMM + flou,sphere_dec,3,3,0.75,-0.3333333333333333,A meilleure,2,1,0,7.238707137230878,24.172128754852324,3,3,1.0,False
+GWO linéaire vs HMM + flou,GWO linéaire,HMM + flou,rosenbrock_dec,3,3,0.25,-1.0,A meilleure,3,0,0,136.7170545258806,7181.421964479283,3,3,1.0,False
+GWO linéaire vs HMM + flou,GWO linéaire,HMM + flou,rastrigin_dec,3,3,0.75,-0.3333333333333333,A meilleure,2,1,0,19.85312509316884,17.436457157973297,3,3,1.0,False
+GWO linéaire vs HMM + flou,GWO linéaire,HMM + flou,ackley_dec,3,3,0.25,-1.0,A meilleure,3,0,0,1.9220450211098306,6.500371873346075,3,3,1.0,False
+GWO linéaire vs HMM + flou,GWO linéaire,HMM + flou,griewank_dec,3,3,0.25,-1.0,A meilleure,3,0,0,1.0894066718818618,1.9564253272849326,3,3,1.0,False
+Flou vs HMM + flou,Flou,HMM + flou,sphere_nondec,3,3,0.25,1.0,B meilleure,0,3,0,1.6158751143836906e-05,4.0696026210880774e-08,3,1,1.0,False
+Flou vs HMM + flou,Flou,HMM + flou,rosenbrock_nondec,3,3,0.25,1.0,B meilleure,0,3,0,7.329115877054825,7.30000122785194,3,3,1.0,False
+Flou vs HMM + flou,Flou,HMM + flou,rastrigin_nondec,3,3,1.0,0.0,aucun,1,2,0,18.212566341888472,31.1309972318193,3,3,1.0,False
+Flou vs HMM + flou,Flou,HMM + flou,ackley_nondec,3,3,0.25,1.0,B meilleure,0,3,0,0.0009733850283506484,8.426931520677527e-05,0,0,1.0,False
+Flou vs HMM + flou,Flou,HMM + flou,griewank_nondec,3,3,0.75,0.3333333333333333,B meilleure,1,2,0,0.25556463710709404,0.2554769346693926,3,3,1.0,False
+Flou vs HMM + flou,Flou,HMM + flou,sphere_dec,3,3,0.25,1.0,B meilleure,0,3,0,161.18257737247495,24.172128754852324,3,3,1.0,False
+Flou vs HMM + flou,Flou,HMM + flou,rosenbrock_dec,3,3,1.0,0.0,aucun,1,2,0,519.7675094925428,7181.421964479283,3,3,1.0,False
+Flou vs HMM + flou,Flou,HMM + flou,rastrigin_dec,3,3,0.5,0.6666666666666666,B meilleure,1,2,0,20.524031316193724,17.436457157973297,3,3,1.0,False
+Flou vs HMM + flou,Flou,HMM + flou,ackley_dec,3,3,0.5,-0.6666666666666666,A meilleure,2,1,0,5.386265254213422,6.500371873346075,3,3,1.0,False
+Flou vs HMM + flou,Flou,HMM + flou,griewank_dec,3,3,0.75,-0.3333333333333333,A meilleure,2,1,0,1.5745354962000877,1.9564253272849326,3,3,1.0,False

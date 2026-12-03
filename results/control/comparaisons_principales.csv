@@ -1,0 +1,31 @@
+comparaison,A,B,probleme,n,n_paires_non_egales,p_brute,r_signe,sens,graines_gagnees_A,graines_gagnees_B,egalites,mediane_A,mediane_B,echecs_A,echecs_B,p_holm_30,significatif_holm
+GWO linéaire vs Flou,GWO linéaire,Flou,sphere_nondec,30,0,1.0,0.0,aucun,0,0,30,0.0,0.0,0,0,1.0,False
+GWO linéaire vs Flou,GWO linéaire,Flou,rosenbrock_nondec,30,30,0.0061949919909238815,-0.5612903225806452,A meilleure,24,6,0,5.611732501182744,6.222740730601242,30,30,0.1362898238003254,False
+GWO linéaire vs Flou,GWO linéaire,Flou,rastrigin_nondec,30,5,0.18026720073568991,-0.6,A meilleure,4,1,25,0.0,0.0,1,4,1.0,False
+GWO linéaire vs Flou,GWO linéaire,Flou,ackley_nondec,30,0,1.0,0.0,aucun,0,0,30,0.0,0.0,0,0,1.0,False
+GWO linéaire vs Flou,GWO linéaire,Flou,griewank_nondec,30,13,0.9453797100488759,0.12087912087912088,B meilleure,7,6,17,0.0,0.0,9,9,1.0,False
+GWO linéaire vs Flou,GWO linéaire,Flou,sphere_dec,30,30,0.03098480962216854,-0.44946236559139785,A meilleure,25,5,0,0.0036754933905751757,21.118310327011066,30,30,0.5887113828212023,False
+GWO linéaire vs Flou,GWO linéaire,Flou,rosenbrock_dec,30,30,0.00013739429414272308,-0.7505376344086021,A meilleure,26,4,0,14.243693163072132,436.30671240868605,30,30,0.003434857353568077,True
+GWO linéaire vs Flou,GWO linéaire,Flou,rastrigin_dec,30,30,4.968419671058655e-05,-0.789247311827957,A meilleure,25,5,0,7.319488224472263,13.761361256878896,30,30,0.0012917891144752502,True
+GWO linéaire vs Flou,GWO linéaire,Flou,ackley_dec,30,30,1.30385160446167e-07,-0.9483870967741935,A meilleure,27,3,0,0.8972939271885148,3.589197657504002,29,30,3.520399332046509e-06,True
+GWO linéaire vs Flou,GWO linéaire,Flou,griewank_dec,30,30,3.725290298461914e-09,-0.9956989247311828,A meilleure,29,1,0,0.6747680901233248,1.2752152988161767,30,30,1.1175870895385742e-07,True
+GWO linéaire vs HMM + flou,GWO linéaire,HMM + flou,sphere_nondec,30,0,1.0,0.0,aucun,0,0,30,0.0,0.0,0,0,1.0,False
+GWO linéaire vs HMM + flou,GWO linéaire,HMM + flou,rosenbrock_nondec,30,30,0.008705463260412216,-0.5397849462365591,A meilleure,22,8,0,5.611732501182744,6.221428547046674,30,30,0.18281472846865654,False
+GWO linéaire vs HMM + flou,GWO linéaire,HMM + flou,rastrigin_nondec,30,4,0.30926676077349113,-0.6,A meilleure,3,1,26,0.0,0.0,1,3,1.0,False
+GWO linéaire vs HMM + flou,GWO linéaire,HMM + flou,ackley_nondec,30,0,1.0,0.0,aucun,0,0,30,0.0,0.0,0,0,1.0,False
+GWO linéaire vs HMM + flou,GWO linéaire,HMM + flou,griewank_nondec,30,18,0.33215227989175267,-0.25146198830409355,A meilleure,11,7,12,0.0,0.0,9,12,1.0,False
+GWO linéaire vs HMM + flou,GWO linéaire,HMM + flou,sphere_dec,30,30,0.017453668639063835,-0.4924731182795699,A meilleure,25,5,0,0.0036754933905751757,24.491786768948074,30,30,0.3490733727812767,False
+GWO linéaire vs HMM + flou,GWO linéaire,HMM + flou,rosenbrock_dec,30,30,0.000283263623714447,-0.7204301075268817,A meilleure,26,4,0,14.243693163072132,478.4697903038194,30,30,0.0067983269691467285,True
+GWO linéaire vs HMM + flou,GWO linéaire,HMM + flou,rastrigin_dec,30,30,0.0018640067428350449,-0.6301075268817204,A meilleure,22,8,0,7.319488224472263,12.59068244095034,30,30,0.04287215508520603,True
+GWO linéaire vs HMM + flou,GWO linéaire,HMM + flou,ackley_dec,30,30,9.313225746154785e-09,-0.9870967741935484,A meilleure,28,2,0,0.8972939271885148,3.654101568916332,29,30,2.7008354663848877e-07,True
+GWO linéaire vs HMM + flou,GWO linéaire,HMM + flou,griewank_dec,30,30,9.313225746154785e-09,-0.9870967741935484,A meilleure,29,1,0,0.6747680901233248,1.2271369253512778,30,30,2.7008354663848877e-07,True
+Flou vs HMM + flou,Flou,HMM + flou,sphere_nondec,30,0,1.0,0.0,aucun,0,0,30,0.0,0.0,0,0,1.0,False
+Flou vs HMM + flou,Flou,HMM + flou,rosenbrock_nondec,30,30,0.7151329666376114,0.07956989247311828,B meilleure,14,16,0,6.222740730601242,6.221428547046674,30,30,1.0,False
+Flou vs HMM + flou,Flou,HMM + flou,rastrigin_nondec,30,5,0.190863264381128,0.4666666666666667,B meilleure,1,4,25,0.0,0.0,4,3,1.0,False
+Flou vs HMM + flou,Flou,HMM + flou,ackley_nondec,30,0,1.0,0.0,aucun,0,0,30,0.0,0.0,0,0,1.0,False
+Flou vs HMM + flou,Flou,HMM + flou,griewank_nondec,30,17,0.22812333606696333,-0.477124183006536,A meilleure,10,7,13,0.0,0.0,9,12,1.0,False
+Flou vs HMM + flou,Flou,HMM + flou,sphere_dec,30,30,0.7303419969975948,-0.07526881720430108,A meilleure,16,14,0,21.118310327011066,24.491786768948074,30,30,1.0,False
+Flou vs HMM + flou,Flou,HMM + flou,rosenbrock_dec,30,30,0.7303419969975948,-0.07526881720430108,A meilleure,16,14,0,436.30671240868605,478.4697903038194,30,30,1.0,False
+Flou vs HMM + flou,Flou,HMM + flou,rastrigin_dec,30,30,0.5027610473334789,0.14408602150537633,B meilleure,16,14,0,13.761361256878896,12.59068244095034,30,30,1.0,False
+Flou vs HMM + flou,Flou,HMM + flou,ackley_dec,30,30,0.24494642950594425,-0.24731182795698925,A meilleure,20,10,0,3.589197657504002,3.654101568916332,30,30,1.0,False
+Flou vs HMM + flou,Flou,HMM + flou,griewank_dec,30,30,0.4771064817905426,0.15268817204301074,B meilleure,12,18,0,1.2752152988161767,1.2271369253512778,30,30,1.0,False

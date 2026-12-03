@@ -1,0 +1,4 @@
+execution_utc,fichier,sha256,mtime_utc,sortie
+2026-12-02T19:51:00+00:00,loupgris/data.py,6ea37edeec7da92ff086a1477441225cdcb1ea2c003a84572ee18f02c17005ba,2026-12-02T19:39:48+00:00,results/control/quick
+2026-12-03T10:53:00+00:00,loupgris/data.py,6ea37edeec7da92ff086a1477441225cdcb1ea2c003a84572ee18f02c17005ba,2026-12-02T19:39:48+00:00,results/control/quick
+2026-12-03T10:54:39+00:00,loupgris/data.py,6ea37edeec7da92ff086a1477441225cdcb1ea2c003a84572ee18f02c17005ba,2026-12-02T19:39:48+00:00,results/control/quick

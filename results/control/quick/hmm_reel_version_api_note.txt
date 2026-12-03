@@ -1,0 +1,6 @@
+Ligne 1 de hmm_reel_version_api.csv : relevé manuel de la PREMIÈRE exécution --quick --part hmm (vers 2026-12-02T19:51 UTC),
+faite avant l'ajout de l'enregistrement automatique au script ; ses sorties ont été ÉCRASÉES.
+Les fichiers actuels de ce dossier viennent de la relance --quick complète du 2026-12-03 (10:52-10:54 UTC),
+avec la même version de loupgris/data.py (sha256 6ea37edeec7da92ff086a1477441225cdcb1ea2c003a84572ee18f02c17005ba) :
+lignes 2 et 3 de hmm_reel_version_api.csv (début et fin de la partie HMM).
+pytest tests/test_supervised.py -q -p no:cacheprovider : 28 passed (relevés du 2026-12-02 19:54 et du 2026-12-03 10:37 et 10:51 UTC).

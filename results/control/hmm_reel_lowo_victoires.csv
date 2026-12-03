@@ -1,0 +1,7 @@
+dop,K,loups_ou_K_bat_K_moins_1,n_loups,loups_ou_K_est_le_meilleur
+tous,2,12,12,0
+tous,3,12,12,0
+tous,4,12,12,12
+dop<=6,2,12,12,0
+dop<=6,3,12,12,1
+dop<=6,4,11,12,11

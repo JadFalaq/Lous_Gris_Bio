@@ -1,0 +1,21 @@
+Version de l'API loupgris/data.py (agent supervise, NON committée) utilisée par le HMM réel du module contrôle.
+
+Fichier : loupgris/data.py
+SHA-256  : 6ea37edeec7da92ff086a1477441225cdcb1ea2c003a84572ee18f02c17005ba
+mtime    : 2026-12-02 19:39:48.945868823 +0000
+
+Exécutions et relevés (une seule version observée pour toutes) :
+- --quick --part hmm, première exécution, lancée vers 2026-12-02T19:51 UTC (sorties ÉCRASÉES depuis) :
+    sha256 relevé à 2026-12-02T19:54:21Z, identique ; mtime antérieure au lancement.
+    pytest tests/test_supervised.py -q -p no:cacheprovider (19:54 UTC) : 28 passed in 9.61s
+- --quick complet (ablation + hmm), relance avec la version finale du script, 2026-12-03 10:52-10:54 UTC :
+    c'est de CETTE exécution que viennent les fichiers actuels de results/control/quick/
+    (ablation écrite à 10:52:51-10:53:00, HMM réel à 10:54:37-10:54:39) ;
+    sha256 enregistré au début (10:53:00Z) et à la fin (10:54:39Z) de la partie HMM, identiques
+    (results/control/quick/hmm_reel_version_api.csv, lignes 2 et 3 ; la ligne 1 est le relevé
+    manuel de la première exécution).
+- --part hmm complet (results/control/), 2026-12-03T10:37:51Z -> 10:51:03Z :
+    avant  : 2026-12-03T10:37:43Z sha256 identique ; pytest tests/test_supervised.py : 28 passed in 3.96s
+    script : sha256 enregistré au début (10:37:53Z) et à la fin (10:51:02Z), identiques
+             (results/control/hmm_reel_version_api.csv)
+    après  : 2026-12-03T10:51:29Z sha256 identique ; pytest tests/test_supervised.py : 28 passed in 2.59s
