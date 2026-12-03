@@ -1,0 +1,2 @@
+mode,gwo_budget,n_boot,n_bv,purge_h,train_frac,fenetre_pas,bloc_bootstrap,seuil_pas_court_m,n_variables,workers
+complet,20000,1000,30,48.0,0.7,6,12,50.0,20,4
