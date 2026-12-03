@@ -1,0 +1,5 @@
+donnees,test,a,b,version,n,n_non_egaux,p_brute,r_signe_a_moins_b,mediane_diff_a_moins_b,scenarios_gagnes_a,scenarios_gagnes_b,egalites,p_holm_4,significatif_0_05,sens
+SYNTHÉTIQUE,"GWO vs PSO, version A",GWO,PSO,A,3,3,0.5,0.6666666666666666,0.033162080921965646,1,2,0,1.0,False,b meilleur
+SYNTHÉTIQUE,"GWO vs PSO, version B",GWO,PSO,B,3,3,0.25,-1.0,-0.004022269418614471,3,0,0,1.0,False,a meilleur (écart plus petit)
+SYNTHÉTIQUE,"GWO+controleur vs GWO, version A",GWO+controleur,GWO,A,3,3,0.5,0.6666666666666666,0.0176878600040139,1,2,0,1.0,False,b meilleur
+SYNTHÉTIQUE,"GWO+controleur vs GWO, version B",GWO+controleur,GWO,B,3,3,0.5,0.6666666666666666,0.006521527574577163,1,2,0,1.0,False,b meilleur

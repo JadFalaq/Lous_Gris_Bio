@@ -1,0 +1,13 @@
+donnees,version,algo,n,non_realisables,violation_max_kwh
+SYNTHÉTIQUE,A,GWO,3,0,0.0
+SYNTHÉTIQUE,A,GWO+controleur,3,0,0.0
+SYNTHÉTIQUE,A,PSO,3,0,0.0
+SYNTHÉTIQUE,A,RS,3,0,0.0
+SYNTHÉTIQUE,A,regle_simple,3,0,0.0
+SYNTHÉTIQUE,A,aucune_batterie,3,0,0.0
+SYNTHÉTIQUE,B,GWO,3,0,0.0
+SYNTHÉTIQUE,B,GWO+controleur,3,0,0.0
+SYNTHÉTIQUE,B,PSO,3,0,0.0
+SYNTHÉTIQUE,B,RS,3,0,0.0
+SYNTHÉTIQUE,B,regle_simple,3,0,0.0
+SYNTHÉTIQUE,B,aucune_batterie,3,0,0.0

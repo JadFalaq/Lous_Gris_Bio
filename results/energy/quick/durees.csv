@@ -1,0 +1,13 @@
+donnees,etape,secondes,workers
+SYNTHÉTIQUE,runs_et_references_parallele,11.708101235999948,5
+SYNTHÉTIQUE,total,13.079537783999967,5
+SYNTHÉTIQUE,temps_median_run_GWO_A,0.38103798700012703,1
+SYNTHÉTIQUE,temps_median_run_GWO+controleur_A,0.3417395760002364,1
+SYNTHÉTIQUE,temps_median_run_PSO_A,0.3364660299998832,1
+SYNTHÉTIQUE,temps_median_run_RS_A,0.3472100419999151,1
+SYNTHÉTIQUE,temps_median_run_GWO_B,0.40923014100008004,1
+SYNTHÉTIQUE,temps_median_run_GWO+controleur_B,0.3794888429997627,1
+SYNTHÉTIQUE,temps_median_run_PSO_B,0.38195925600030023,1
+SYNTHÉTIQUE,temps_median_run_RS_B,0.4316236750000826,1
+SYNTHÉTIQUE,temps_median_linprog,0.013278636999984883,1
+SYNTHÉTIQUE,temps_median_slsqp_4_demarrages,10.037716130000263,1
