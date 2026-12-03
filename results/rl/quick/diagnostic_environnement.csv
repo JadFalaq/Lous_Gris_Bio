@@ -1,0 +1,4 @@
+donnees,nu,n_contextes,regret_par_tour_aleatoire,regret_par_tour_meilleure_approx_lineaire,ecart_median_1er_2e,frac_action_optimale_changee_vs_nu0,frac_optimale_chercher,frac_optimale_approcher,frac_optimale_encercler,frac_optimale_attaquer,frac_optimale_se_reposer
+SYNTHÉTIQUE,1.0,20000,0.3246254780321661,0.007396488132296713,0.1071883315362605,0.08995,0.3451,0.10435,0.07345,0.07905,0.39805
+SYNTHÉTIQUE,0.5,20000,0.2970865112761091,0.00047828655991983713,0.10460040929516837,0.0669,0.3451,0.09895,0.08015,0.0877,0.3881
+SYNTHÉTIQUE,0.0,20000,0.2777198182397145,0.0,0.0999994024901904,0.0,0.3451,0.08255,0.09695,0.1323,0.3431

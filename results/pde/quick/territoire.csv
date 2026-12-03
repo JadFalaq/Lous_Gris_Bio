@@ -1,0 +1,2 @@
+donnees,N,D,lambda,dt,n_pas,T,min_global,ecart_relatif_max_bilan_masse,masse_finale,masse_stationnaire_theorique,longueur_diffusion_sqrt_D_sur_lambda
+SYNTHÉTIQUE,48,0.002,0.5,0.047538559053454464,211,10.030635960278891,0.0,3.6178340620038944e-16,0.15343752720518797,0.15440185281646904,0.06324555320336758

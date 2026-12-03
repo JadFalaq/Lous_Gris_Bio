@@ -1,0 +1,10 @@
+donnees,kind,family,label,p,nu,a,b,n,n_nonzero,stat,rank_biserial,median_diff,frac_a_meilleur,p_holm_local,p_holm_global,sig_brut,sig_local,sig_global,perdu_par_correction_globale
+SYNTHÉTIQUE,wilcoxon_pratt,trois_comparaisons_nu=1.0_exploratoire,LinUCB vs aléatoire,0.0625,1.0,LinUCB,aléatoire,5,5,0.0,-1.0,-122.62010152705525,1.0,0.1875,0.5625,False,False,False,False
+SYNTHÉTIQUE,wilcoxon_pratt,trois_comparaisons_nu=1.0_exploratoire,LinUCB vs epsilon-greedy,0.1875,1.0,LinUCB,epsilon-greedy,5,5,2.0,-0.7333333333333333,-15.655413245872836,0.8,0.1875,0.5625,False,False,False,False
+SYNTHÉTIQUE,wilcoxon_pratt,trois_comparaisons_nu=1.0_exploratoire,epsilon-greedy vs aléatoire,0.0625,1.0,epsilon-greedy,aléatoire,5,5,0.0,-1.0,-108.96324436288964,1.0,0.1875,0.5625,False,False,False,False
+SYNTHÉTIQUE,wilcoxon_pratt,exploratoire_nu=0.5,LinUCB vs aléatoire,0.0625,0.5,LinUCB,aléatoire,5,5,0.0,-1.0,-113.0685368759915,1.0,0.1875,0.5625,False,False,False,False
+SYNTHÉTIQUE,wilcoxon_pratt,exploratoire_nu=0.5,LinUCB vs epsilon-greedy,0.125,0.5,LinUCB,epsilon-greedy,5,5,1.0,-0.8666666666666667,-19.85575482899193,0.8,0.1875,0.5625,False,False,False,False
+SYNTHÉTIQUE,wilcoxon_pratt,exploratoire_nu=0.5,epsilon-greedy vs aléatoire,0.0625,0.5,epsilon-greedy,aléatoire,5,5,0.0,-1.0,-98.4375529711472,1.0,0.1875,0.5625,False,False,False,False
+SYNTHÉTIQUE,wilcoxon_pratt,exploratoire_nu=0.0,LinUCB vs aléatoire,0.0625,0.0,LinUCB,aléatoire,5,5,0.0,-1.0,-100.90484093426423,1.0,0.1875,0.5625,False,False,False,False
+SYNTHÉTIQUE,wilcoxon_pratt,exploratoire_nu=0.0,LinUCB vs epsilon-greedy,0.0625,0.0,LinUCB,epsilon-greedy,5,5,0.0,-1.0,-22.47875903586808,1.0,0.1875,0.5625,False,False,False,False
+SYNTHÉTIQUE,wilcoxon_pratt,exploratoire_nu=0.0,epsilon-greedy vs aléatoire,0.0625,0.0,epsilon-greedy,aléatoire,5,5,0.0,-1.0,-84.43045036865516,1.0,0.1875,0.5625,False,False,False,False
