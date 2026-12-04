@@ -1,0 +1,63 @@
+\section{Théorie de l'apprentissage}
+\label{sec:theorie}
+
+\subsection{PAC et PAC agnostique}
+Soit $\mathcal{H}$ une classe d'hypothèses $h : \mathcal{X} \to \{0,1\}$, et des exemples $(x_i, y_i)$ tirés
+\emph{indépendamment selon une même loi} $P$ (hypothèse i.i.d.). Le risque est
+$R(h) = P(h(x) \ne y)$ et le risque empirique $\hat R_n(h) = \frac{1}{n}\sum_i \mathbb{1}[h(x_i) \ne y_i]$.
+\begin{itemize}
+  \item \textbf{PAC (cas réalisable)} : on suppose qu'une hypothèse de $\mathcal{H}$ a un risque nul.
+  $\mathcal{H}$ est PAC-apprenable si, pour tous $\varepsilon, \delta \in (0,1)$, il existe une taille
+  $n(\varepsilon, \delta)$ telle qu'avec probabilité au moins $1-\delta$, l'hypothèse apprise a un risque
+  $\le \varepsilon$.
+  \item \textbf{PAC agnostique} : on ne suppose plus qu'une hypothèse parfaite existe (bruit, modèle mal
+  spécifié). On demande seulement, avec probabilité au moins $1-\delta$,
+  $R(\hat h) \le \min_{h\in\mathcal{H}} R(h) + \varepsilon$. C'est le cadre pertinent ici : le pas suivant
+  d'un loup n'est pas une fonction déterministe des variables observées, et le terme « biais$^2$ + bruit »
+  domine partout dans la décomposition de la section~\ref{sec:biais}.
+\end{itemize}
+
+\subsection{Dimension VC d'un classifieur linéaire}
+La dimension de Vapnik-Chervonenkis $d_{VC}(\mathcal{H})$ est le plus grand nombre de points que
+$\mathcal{H}$ peut étiqueter de toutes les $2^m$ façons. Pour les classifieurs linéaires à $p$ variables avec
+terme constant (hyperplans affines, $h(x) = \mathbb{1}[w^\top x + b \ge 0]$),
+\[
+d_{VC} = p + 1 .
+\]
+(On peut séparer de toutes les façons $p+1$ points en position générale, par exemple $0, e_1, \dots, e_p$ ;
+aucun ensemble de $p+2$ points ne l'est, par le théorème de Radon.) La logistique du module supervisé, avec
+$p = 20$ variables, a donc $d_{VC} = 21$ pour sa règle de décision.
+
+\subsection{Bornes d'échantillon}
+Pour une classe de dimension VC $d$ finie, il existe des constantes universelles telles que :
+\[
+n_{\text{réalisable}}(\varepsilon,\delta) = O\!\left(\frac{d\ln(1/\varepsilon) + \ln(1/\delta)}{\varepsilon}\right),
+\qquad
+n_{\text{agnostique}}(\varepsilon,\delta) = O\!\left(\frac{d + \ln(1/\delta)}{\varepsilon^2}\right).
+\]
+Le passage de $1/\varepsilon$ à $1/\varepsilon^2$ est le prix du cadre agnostique. À titre d'ordre de grandeur
+(les constantes sont omises), $d = 21$, $\varepsilon = 0{,}05$, $\delta = 0{,}05$ donnent
+$(d + \ln 20)/\varepsilon^2 \approx 9\,600$, à comparer aux 4\,152 échantillons d'entraînement du découpage
+temporel\ann{S1}.
+
+\subsection{L'hypothèse i.i.d. est violée par les trajectoires GPS}
+Toutes ces bornes supposent des exemples i.i.d. Or deux pas successifs d'un même loup sont fortement
+dépendants : l'autocorrélation de $\ln(1+v)$ vaut 0,40 à 2~h, et une composante journalière persiste (environ
+0,16 à 24~h, 0,17 à 72~h)\ann{S6}. Les exemples d'un même loup ne sont pas non plus de même loi que ceux d'un
+autre loup. Conséquences :
+\begin{enumerate}
+  \item \textbf{Taille d'échantillon effective plus petite.} $n$ exemples corrélés valent moins de $n$
+  exemples indépendants. Pour une moyenne d'un processus AR(1) de corrélation $\rho$, on a approximativement
+  $n_{\text{eff}} \approx n(1-\rho)/(1+\rho)$ ; avec $\rho = 0{,}40$, cela donne $n_{\text{eff}} \approx 0{,}43\,n$.
+  Ce n'est qu'un ordre de grandeur : la composante journalière réduit encore $n_{\text{eff}}$.
+  \item \textbf{Bornes trop optimistes.} Appliquer une borne i.i.d. avec le $n$ nominal surestime la confiance.
+  De même, une validation croisée aléatoire mettrait dans le test des pas voisins de pas d'entraînement, et
+  l'erreur estimée serait trop basse.
+  \item \textbf{Réponses adoptées.} (a) \emph{Purge} : 48~h entre l'entraînement et le test dans le découpage
+  temporel (72~h pour le HMM), pour que la dépendance à court terme ne relie pas les deux ensembles ;
+  (b) \emph{leave-one-wolf-out} : on évalue sur un loup jamais vu, ce qui mesure la généralisation à un
+  nouvel individu, mais avec 12 plis seulement ; (c) \emph{bootstrap par blocs} mobiles de 12 échantillons,
+  stratifié par loup, qui conserve la dépendance à l'intérieur des blocs, et bootstrap par loups en LOWO.
+\end{enumerate}
+Même ainsi, avec 12 loups, l'unité d'échantillonnage indépendante est le loup : les intervalles par loups
+reposent sur 12 grappes et restent une approximation grossière.

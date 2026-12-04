@@ -1,0 +1,44 @@
+\section{Multi-meutes et migration}
+\label{sec:multimeutes}
+
+\subsection{Principe}
+\texttt{multipack\_optimize} fait évoluer plusieurs meutes GWO indépendantes, chacune avec ses propres guides.
+Toutes les $M$ itérations a lieu une migration synchrone en anneau $p \to p+1$ : les
+$k$ meilleurs individus de la meute
+source (parmi ses guides et ses loups courants) remplacent les $k$ plus mauvais loups courants de la meute
+d'arrivée, dont les guides sont mis à jour. Ici $k$ est l'arrondi de $\tau n$, où $\tau$ est le taux de migration et
+$n$ la taille de la meute d'arrivée. Les copies ne coûtent aucune
+évaluation. L'idée est de garder de la diversité
+(plusieurs bassins explorés en parallèle) tout en partageant l'information. Configuration testée, sans
+réglage : 3 meutes de 10 loups, $\tau = 10\,\%$, $M = 10$ itérations (MP-3x10). L'ablation compare :
+\begin{itemize}
+  \item MP-3x10 contre MP-3x10-sansmig (effet de la migration seule) ;
+  \item MP-3x10 contre GWO (multi-meutes complet contre meute unique de 30) ;
+  \item GWO-10 contre GWO (taille de meute ; à budget égal, GWO-10 fait trois fois plus d'itérations) ;
+  \item MP-3x10-sansmig contre GWO (découpage seul ; exploratoire).
+\end{itemize}
+
+\subsection{Résultats : aucun gain démontré}
+Dans la famille des 40 comparaisons principales (Holm sur 40)\ann{O2} :
+\begin{itemize}
+  \item \textbf{Multi-meutes contre GWO} : 0 problème significatif sur 10. Les médianes plus basses de
+  MP-3x10 sur sphere décalée ($3{,}7\times10^{-3}$ contre $0{,}19$) et rosenbrock décalé (14,2 contre 60,7)
+  ne sont pas confirmées (tous les $p$ de Holm valent 1).
+  \item \textbf{Migration} : aucun gain. Le seul effet significatif va \emph{contre} la migration : sur
+  griewank décalé, la version sans migration est meilleure ($r = +0{,}68$, $p_{\text{Holm}} = 0{,}024$,
+  25 graines sur 30).
+  \item \textbf{Taille de meute} : 0 significatif après Holm ; GWO-10 tend à être pire sur rastrigin, ackley
+  et griewank décalés ($r$ de $+0{,}51$ à $+0{,}61$).
+\end{itemize}
+Avec ces paramètres de la littérature, non réglés, le multi-meutes ne fait pas mieux que le GWO standard et
+la migration nuit sur un problème. Aucune variante ne corrige la dégradation sous décalage. Ce résultat ne
+vaut que pour ce réglage (3 × 10, 10\,\%, toutes les 10 itérations), qui n'a pas été exploré.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.92\textwidth]{optim/convergence_decale.png}
+\caption[]{Phase 1, problèmes décalés : meilleur score en fonction des évaluations (médiane et quantiles sur
+30 graines). \synth{} : fonctions de test. Source : \src{results/optim/convergence_decale.png}, données
+\src{results/optim/convergence_quantiles.csv}.}
+\label{fig:optim}
+\end{figure}

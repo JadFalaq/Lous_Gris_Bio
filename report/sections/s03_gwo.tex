@@ -1,0 +1,95 @@
+\section{Le Grey Wolf Optimizer}
+\label{sec:gwo}
+
+\subsection{Équations}
+On minimise $f : [\ell, u]^D \to \mathbb{R}$. Une meute de $N$ loups occupe les positions
+$X_1, \dots, X_N \in [\ell,u]^D$. À chaque itération, trois guides $X_\alpha, X_\beta, X_\delta$ sont
+choisis, puis chaque loup $X$ calcule, pour chaque guide $X_p$ et coordonnée par coordonnée :
+\begin{align}
+  A &= 2a\,r_1 - a, \qquad C = 2\,r_2, \qquad r_1, r_2 \sim \mathcal{U}(0,1)^D, \\
+  \mathcal{D}_p &= \lvert C \odot X_p - X \rvert, \qquad X'_p = X_p - A \odot \mathcal{D}_p, \\
+  X(t+1) &= \tfrac{1}{3}\left(X'_\alpha + X'_\beta + X'_\delta\right),
+\end{align}
+suivi d'un écrêtage dans les bornes. Le paramètre $a$ décroît linéairement de 2 à 0. Quand $|A| > 1$, le
+loup peut s'éloigner du guide (exploration) ; quand $|A| < 1$, il s'en rapproche (exploitation). Dans notre
+code, $a$ est indexé sur le budget d'évaluations consommé et non sur un nombre d'itérations fixé à l'avance,
+de sorte que la descente finale $a \to 0$ a toujours lieu en fin de budget.
+
+\subsection{Contrat d'interface}
+Tous les optimiseurs du projet (\texttt{gwo\_optimize}, \texttt{multipack\_optimize},
+\texttt{pso\_optimize}, \texttt{random\_search}) ont la signature
+\begin{center}\texttt{(f, dim, lb, ub, budget, seed, **kw) -> OptResult},\end{center}
+minimisent, et respectent \emph{exactement} le
+budget d'évaluations. L'objet renvoyé contient la meilleure solution, son score, l'historique du meilleur
+score après chaque évaluation et le nombre d'évaluations. Ces contrats sont testés par le comportement
+(nombre d'évaluations égal au budget, historique décroissant au sens large, sorties dans les bornes).
+
+\subsection{Écart assumé à l'implémentation de référence}
+Les guides sont les trois meilleures solutions \emph{distinctes} trouvées \emph{depuis le début} (mémoire
+élitiste), mises à jour après l'évaluation de toute la meute. Le code Matlab d'origine met à jour les guides
+loup par loup avec trois tests successifs et ne décale pas l'ancien alpha vers beta quand un nouvel alpha
+apparaît. Nous suivons le texte de l'article (« the first three best solutions obtained so far ») et
+gardons trois guides distincts. Cet écart \emph{n'explique pas} l'échec sur les fonctions décalées : une
+transcription littérale du code d'origine, écrite par le relecteur, échoue aussi sur sphere décalée pour les
+8 graines testées (version scalaire comme vectorisée)\ann{O10}. Un test compare en outre notre GWO, pas à pas,
+à une transcription indépendante des équations.
+
+\subsection{Protocole de la phase 1}
+\begin{itemize}
+  \item Dimension $D = 10$, budget de 100\,000 évaluations par exécution pour tous les algorithmes
+  ($10\,000 \times D$), 30 graines (0 à 29)\ann{O0}.
+  \item Cinq fonctions (sphere, rosenbrock, rastrigin, ackley, griewank) en versions non décalée et
+  décalée, soit 10 problèmes. Décalage : optimum $o \sim \mathcal{U}(0{,}8\,\ell, 0{,}8\,u)$, tiré par un
+  flux aléatoire distinct de celui des algorithmes, identique pour tous les algorithmes à graine égale.
+  \item Algorithmes, avec les paramètres de la littérature, sans réglage : GWO (30 loups) ; GWO-10 (meute de
+  10) ; MP-3x10 et MP-3x10-sansmig (section~\ref{sec:multimeutes}) ; PSO à constriction ($\chi = 0{,}72984$,
+  $c_1 = c_2 = 2{,}05$, 30 particules, topologie globale) ; recherche aléatoire (RS).
+  \item Erreur $= f(x_{\text{best}}) - f^*$, une erreur $< 10^{-8}$ comptant 0. Seuils d'échec fixés a priori, avant la
+  campagne : $10^{-6}$ sur sphere, $10^{-2}$ ailleurs.
+\end{itemize}
+
+\subsection{Résultats : le GWO excelle quand l'optimum est à l'origine}
+Le tableau~\ref{tab:optim} donne l'erreur finale médiane et le nombre d'échecs sur 30 graines.
+\begin{table}[H]
+\centering\small
+\caption{Phase 1, erreur finale médiane (échecs sur 30). \synth{} : fonctions de test, $D=10$,
+budget $10^5$. Source\ann{O1}.}
+\label{tab:optim}
+\begin{tabular}{lllll}
+\toprule
+Problème & GWO & MP-3x10 & PSO & RS \\
+\midrule
+sphere, non décalé    & 0 (0)            & 1,6e-310 (0)  & 1,6e-159 (0) & 3,1e3 (30) \\
+rosenbrock, non décalé& 6,20 (30)        & 5,61 (30)     & 0,0147 (18)  & 9,8e5 (30) \\
+rastrigin, non décalé & 0 (1)            & 1,4e-283 (1)  & 6,47 (30)    & 58,1 (30) \\
+ackley, non décalé    & 3,6e-15 (0)      & 3,6e-15 (0)   & 3,6e-15 (3)  & 15,2 (30) \\
+griewank, non décalé  & 4,9e-324 (10)    & 8,1e-277 (9)  & 0,0627 (30)  & 29,2 (30) \\
+\midrule
+sphere, décalé        & 0,189 (30)       & 0,0037 (30)   & 0 (0)        & 2,9e3 (30) \\
+rosenbrock, décalé    & 60,7 (30)        & 14,2 (30)     & 0,0137 (18)  & 7,5e5 (30) \\
+rastrigin, décalé     & 9,92 (30)        & 7,32 (30)     & 7,96 (30)    & 60,8 (30) \\
+ackley, décalé        & 0,677 (26)       & 0,897 (29)    & 0 (2)        & 15,6 (30) \\
+griewank, décalé      & 0,551 (30)       & 0,675 (30)    & 0,0787 (30)  & 30,0 (30) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Sur les fonctions non décalées, le GWO atteint le plancher sur sphere, ackley et, sauf une graine, rastrigin.
+Sur les versions décalées, il échoue sur toutes les graines pour sphere, rosenbrock, rastrigin et griewank,
+et sur 26 graines sur 30 pour ackley ; le PSO, lui, résout sphere décalée sans échec\ann{O1}.
+
+Sur la famille des 40 comparaisons principales (Holm sur 40, statut « confirmatoire faible »,
+section~\ref{sec:tests}), la comparaison GWO contre PSO donne\ann{O2} :
+\begin{itemize}
+  \item \textbf{PSO meilleur} sur 5 problèmes : rosenbrock non décalé, et sphere, rosenbrock, ackley,
+  griewank décalés (rang-bisériale de $+0{,}82$ à $+1$) ;
+  \item \textbf{GWO meilleur} sur 2 problèmes : rastrigin et griewank non décalés ($r = -1$ et $-0{,}99$) ;
+  \item pas de différence démontrée sur sphere et ackley non décalés (égalités au plancher) ni sur rastrigin
+  décalé ($p$ brute $0{,}21$).
+\end{itemize}
+Le GWO n'est donc meilleur que lorsque l'optimum est à l'origine. La section~\ref{sec:biais} discute ce biais.
+
+\paragraph{Rosenbrock non décalé n'est pas un argument de biais.} L'optimum y est en $(1,\dots,1)$. Les
+solutions GWO suivent la vallée $x_{j+1} \approx x_j^2$ avec $x_1 \approx 0{,}83$, ce qui annule
+mécaniquement les dernières coordonnées. Le GWO \emph{stagne dans la vallée} ; ce constat a été retiré
+comme argument de biais vers l'origine\ann{O3}.

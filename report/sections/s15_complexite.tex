@@ -1,0 +1,39 @@
+\section{Complexité}
+\label{sec:complexite}
+
+Notations : $N$ loups, $d$ dimension, $T$ itérations, $C_f$ coût d'une évaluation de $f$.
+
+\begin{table}[H]
+\centering\small
+\caption{Complexité en temps et en mémoire des composants.}
+\label{tab:complexite}
+\begin{tabular}{p{0.24\textwidth}p{0.34\textwidth}p{0.32\textwidth}}
+\toprule
+Composant & Temps & Mémoire \\
+\midrule
+GWO, multi-meutes & $O(T \cdot N \cdot (d + C_f))$, avec $T\cdot N$ = budget ; migration $O(N\log N)$
+toutes les $M$ itérations & $O(N d)$ pour la population et les guides, plus $O(T N)$ pour l'historique du
+meilleur score \\
+PSO & $O(T \cdot N \cdot (d + C_f))$ & $O(N d)$ (positions, vitesses, mémoires) \\
+HMM : forward, Viterbi & $O(L K^2)$ pour une séquence de longueur $L$ et $K$ états ($O(L K d)$ pour les
+émissions diagonales) & $O(L K)$ (variables avant, ou pointeurs de retour de Viterbi) \\
+Baum-Welch & $O(I \cdot L K^2)$ pour $I$ itérations, par initialisation & $O(L K)$ \\
+Contrôleur flou & 27 règles évaluées par pas, plus la défuzzification sur l'univers discrétisé des sorties :
+coût constant par itération, négligeable devant $N\cdot C_f$ & constante \\
+EDP explicite & $O(n_x n_y n_t)$ & $O(n_x n_y)$ (deux champs) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Ce qui coûte réellement.} Sur les fonctions de test, $C_f = O(d)$ et le GWO est en $O(\text{budget}
+\cdot d)$. Les durées mesurées le confirment à l'ordre de grandeur : 1\,800 exécutions de la phase 1 ont pris
+6\,769~s de calcul cumulé, soit 3,71~s par exécution en médiane pour $10^5$ évaluations\ann{O5}. Quand $f$ est
+chère, $C_f$ domine : pour entraîner le MLP, chaque évaluation est une passe sur tout l'entraînement, et le
+GWO (20\,000 évaluations) prend 31 à 68~s par ajustement (découpage temporel, tous les relevés), contre 7 à 11~s pour le gradient, qui exploite la
+dérivée\ann{S5}. Pour l'EDP, la condition $\Delta t \le \Delta t_{\max} \propto h^2$ impose
+$n_t \propto N^2$, donc un coût total en $O(N^4)$ pour une durée simulée fixée : c'est le prix du schéma
+explicite. La campagne complète du module EDP a pris 26,8~s\ann{E5}.
+
+\paragraph{Mémoire.} Tous les composants tiennent en mémoire sans difficulté. Le poste le plus lourd est
+l'historique complet du meilleur score ($10^5$ flottants par exécution, soit environ 0,8~Mo), conservé pour
+tracer les courbes de convergence.

@@ -1,0 +1,110 @@
+\section{Données réelles : les loups de Latham (Alberta)}
+\label{sec:donnees}
+
+\subsection{Source}
+Les données sont celles de Latham et Boutin~\cite{lathamdata}, déposées sur Movebank (doi : \src{10.5441/001/1.7vr1k987},
+licence CC0), collectées pour l'étude de Latham et al.~\cite{latham2011}. Nous utilisons les colonnes
+\texttt{individual-local-identifier} (loup), \texttt{timestamp} (UTC), \texttt{location-lat},
+\texttt{location-long}, et, pour la qualité, \texttt{gps:dop} et \texttt{gps:fix-type}. Le fichier contient
+15\,159 relevés de 12 loups suivis en 2006--2007\ann{D1}. Les données réelles ne servent qu'aux analyses de
+mouvement (HMM des régimes, modèles supervisés) ; les données \synth{} servent seulement aux tests et à la
+vérification du HMM.
+
+\subsection{Nettoyage}
+Les étapes prévues (relevés invisibles, doublons loup-horodatage, coordonnées impossibles, pics de vitesse
+$> 10$~km/h à l'aller \emph{et} au retour) ne retirent \textbf{aucune ligne}, pour aucun loup\ann{D1}. La
+vitesse apparente maximale entre relevés consécutifs est de 8,8~km/h\ann{D2} : l'export Movebank semble déjà
+filtré. Les relevés sont en fix 2D (3\,874) ou 3D (11\,285) ; la médiane du DOP est 3,8 et son maximum
+25\ann{D2}.
+
+\subsection{\texorpdfstring{Pas de 2 h $\pm$ 15 min}{Pas de 2 h +/- 15 min}}
+Les relevés ne sont pas réguliers\ann{D3} :
+\begin{itemize}
+  \item 53,5\,\% des intervalles (8\,106) valent 2~h $\pm$ 15~min ;
+  \item 21,6\,\% (3\,269) sont plus courts que 1~h~45, presque tous à un rythme de 45~min chez les loups 1, 3,
+  6 et 10 d'avril à juin 2006 ;
+  \item 24,9\,\% (3\,772) dépassent 2~h~15 (relevés manqués, trous).
+\end{itemize}
+Un \emph{pas} est le déplacement entre deux relevés consécutifs du même loup séparés de 2~h $\pm$ 15~min.
+Toute autre durée est une \emph{coupure} : variables et cibles ne l'enjambent jamais. On obtient 8\,106 pas
+valides en 2\,155 segments (suites de pas sans coupure), de longueur médiane 2 pas\ann{D4}. Le rythme de
+45~min n'est pas sous-échantillonné : la période de mise bas est donc sous-représentée.
+
+\subsection{Vitesse apparente}
+La vitesse d'un pas est la distance en ligne droite (haversine, rayon 6\,371\,008,8~m) entre les deux relevés,
+divisée par la durée (environ 2~h). C'est une \textbf{borne inférieure} de la vitesse réelle : le loup ne
+marche pas en ligne droite pendant deux heures, et un aller-retour de 10~km entre deux relevés voisins donne une
+vitesse apparente presque nulle. Nous parlons donc de « vitesse apparente » et ne l'interprétons pas comme
+une vitesse de course.
+
+\subsection{Pas très courts et angle de virage}
+Sur les pas de 2~h, la longueur a un mode vers 4--8~m, compatible avec le bruit GPS d'un loup immobile. Un
+pas de moins de 50~m est dit \emph{très court} ; environ 37\,\% des pas valides le sont\ann{D5}. L'angle de virage d'un pas
+très court est dominé par le bruit : il est mis à NaN (comme au premier pas d'un segment), et non interprété.
+Le seuil de 50~m est justifié par la distribution observée, pas par un essai statique du collier.
+
+\subsection{DOP et analyse de sensibilité}
+L'analyse principale utilise tous les relevés. Une analyse de sensibilité ne garde que les relevés de
+DOP $\le 6$ : 5\,208 pas, soit environ 47\,\% d'échantillons en moins pour les modèles supervisés\ann{D4}.
+Ce filtre mélange l'effet de la précision et celui de la taille d'échantillon, et crée de nouvelles coupures.
+L'heure du jour est calculée en heure locale (America/Edmonton), avec les changements d'heure 2006 et 2007.
+
+\subsection{HMM des régimes de mouvement (données réelles)}
+\label{sec:hmmreel}
+Ce HMM est \emph{appris} sur les données, contrairement à celui du contrôleur. Les séquences sont les
+segments (jamais enchaînés). Observations : $y_1 = \ln(\max(\text{longueur}, 1\text{ m}))$ et $y_2 =
+\cos(\text{angle de virage})$, émissions gaussiennes diagonales ; les angles manquants (67\,\% des pas) sont
+marginalisés. Normalisation apprise sur l'entraînement de chaque pli. Les régimes sont décrits par leurs
+statistiques \textbf{sans aucune étiquette de comportement} : nous ne disons pas « traque » ou « attaque ».
+
+$K = 2, 3, 4$ sont comparés (et $K=1$ comme référence sans dynamique) par trois critères : vraisemblance hors
+échantillon en leave-one-wolf-out (12 plis), vraisemblance hors échantillon sur un découpage temporel purgé
+(2 plis, purge de 72~h), et BIC.
+
+\begin{table}[H]
+\centering\small
+\caption[]{Sélection du nombre de régimes, tous relevés (8\,106 pas, 2\,155 segments). Log-vraisemblance par
+pas (plus haut = mieux), BIC (plus bas = mieux). Données réelles, 12 loups. Source\ann{H1}.}
+\label{tab:hmm}
+\begin{tabular}{rrrrr}
+\toprule
+$K$ & paramètres & LOWO / pas & temporel / pas & BIC \\
+\midrule
+1 & 4  & $-2{,}664$ & $-2{,}647$ & 43\,179 \\
+2 & 11 & $-2{,}451$ & $-2{,}456$ & 39\,730 \\
+3 & 20 & $-2{,}356$ & $-2{,}346$ & 38\,088 \\
+4 & 31 & $\mathbf{-2{,}283}$ & $\mathbf{-2{,}286}$ & \textbf{37\,058} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Les trois critères choisissent $K = 4$, avec tous les relevés comme avec DOP $\le 6$ ; en LOWO, $K = 4$ bat
+$K = 3$ pour 12 loups sur 12 (11 sur 12 avec DOP $\le 6$)\ann{H2}. \textbf{Prudence} : la vraisemblance
+croît encore de 3 à 4 sans plateau, on ne peut donc pas parler d'un « vrai » nombre de régimes ; une partie du
+gain vient probablement du mauvais ajustement gaussien de $\cos(\text{virage})$, borné et à pics en $\pm 1$.
+
+À $K = 4$ (tous relevés), les régimes sont\ann{H3} : des pas très courts au niveau du bruit GPS (moyenne
+géométrique 20~m, occupation 0,49, séjour moyen 6,3~h) ; des pas d'environ 460~m avec demi-tours quasi
+systématiques ($\overline{\cos} = -0{,}94$) ; des pas longs et droits (1,3~km, $\overline{\cos} = +0{,}94$) ;
+des pas longs à virages dispersés (1,8~km, $\overline{\cos} = +0{,}24$). Ces descriptions \emph{ne disent pas
+ce que fait le loup} : aucune donnée de comportement ne les valide.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{control/hmm_reel_selection.png}
+\caption[]{HMM des régimes de mouvement sur les données réelles (12 loups) : critères de sélection de $K$.
+Source : \src{results/control/hmm_reel_selection.png}, données \src{results/control/hmm_reel_selection.csv}.}
+\label{fig:hmm}
+\end{figure}
+
+\subsection{Limites des données}
+\begin{itemize}
+  \item 12 loups seulement, du nord-est de l'Alberta, en 2006--2007 : aucun résultat ne se généralise aux
+  loups en général.
+  \item Segments très courts (médiane 2 pas) : les transitions du HMM reposent sur peu de paires et les durées
+  de séjour estimées (2,6 à 13~h) restent proches de la résolution de 2~h\ann{H3}.
+  \item Pas de validation comportementale : vitesses apparentes et régimes restent des descriptions
+  statistiques.
+  \item Les loups d'une même meute (1 et 2, 6 et 23, 29 et 30) ne sont jamais suivis en même temps, ce qui
+  limite toute analyse d'interaction.
+\end{itemize}

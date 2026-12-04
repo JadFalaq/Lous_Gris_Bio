@@ -1,0 +1,142 @@
+\section{Application smart city : planification énergétique d'un quartier}
+\label{sec:energie}
+
+\subsection{Contexte}
+Dans un réseau électrique « intelligent », la production solaire locale et les prix variables selon l'heure
+rendent utile la \emph{flexibilité} : déplacer dans le temps une consommation ou un stockage. Une batterie de
+quartier peut se charger quand l'électricité est bon marché ou quand le solaire est excédentaire, et se
+décharger à la pointe. Décider de sa puissance heure par heure est un problème d'optimisation, sur lequel on
+peut tester le GWO. Toutes les données de cette application sont \textbf{\synth{}} : aucun paramètre n'est
+calibré sur des données réelles, et les unités monétaires (u.m.) sont fictives. Le plan d'analyse a été
+committé avant toute exécution\ann{N1}.
+
+\subsection{Formulation}
+Horizon de 24 pas d'une heure. Variable : puissance de la batterie $p_t \in [-P_{\max}, P_{\max}]$ (kW ;
+$p_t>0$ charge, $p_t<0$ décharge). Niveau de charge :
+\[
+E_{t+1} = E_t + \eta_c \max(p_t,0) - \max(-p_t,0)/\eta_d,
+\qquad 0{,}1\,E \le E_t \le 0{,}9\,E, \qquad E_{24} \ge E_0 .
+\]
+Échange avec le réseau $g_t = \text{charge}_t - \text{solaire}_t + p_t$, et coût
+\[
+C_A = \sum_{t} \bigl[\pi^{\text{achat}}_t \max(g_t,0) - \pi^{\text{revente}} \max(-g_t,0)\bigr],
+\qquad C_B = C_A + c_{\deg}\sum_t p_t^2 .
+\]
+Les contraintes de niveau sont traitées par une pénalité linéaire $\lambda = 10$ u.m. par kWh de violation,
+fixée a priori à 40 fois le prix d'achat maximal pour qu'une violation ne soit jamais rentable. Références
+« exactes » : \texttt{scipy.optimize.linprog} pour la version A (linéaire par morceaux), SLSQP pour la version B,
+dont l'optimum est seulement \emph{local} et indiqué comme tel.
+
+\subsection{Hypothèses (non calibrées)}
+Capacité $E = 200$~kWh, $P_{\max} = 50$~kW, $\eta_c = \eta_d = 0{,}95$, $E_0 = 50\,\%$. Charge : base 40~kW et
+deux bosses (8~h et 20~h), bruit multiplicatif. Solaire : cloche de pic 80~kW à 13~h, facteur de nuages
+$\mathcal{U}(0{,}3 ; 1)$ par scénario. Tarifs : creuse 0,08, pleine 0,15, pointe (18--22~h) 0,25~u.m./kWh ;
+revente 0,05~u.m./kWh. $c_{\deg} = 0{,}0005$ u.m./kW$^2$. 30 scénarios (graines 0 à 29), budget de 20\,000
+évaluations pour tous les algorithmes stochastiques\ann{N1}.
+
+Algorithmes : GWO (30 loups, $a$ linéaire) ; GWO + contrôleur HMM + flou (une seule meute, seule la sortie $a$
+compte) ; PSO ; recherche aléatoire ; règle simple (charger en heures creuses, décharger à la pointe) ; aucune
+batterie ; solveur.
+
+\subsection{Mesure et tests préenregistrés}
+Mesure principale : écart relatif $(C_{\text{alg}} - C_{\text{ref}})/|C_{\text{ref}}|$, où $C_{\text{alg}}$
+est l'objectif pénalisé de la solution renvoyée. Famille confirmatoire de \textbf{4 tests} (Wilcoxon de Pratt
+apparié par scénario, Holm sur 4) : GWO contre PSO et GWO + contrôleur contre GWO, en versions A et B. Tout le
+reste est exploratoire.
+
+\subsection{Références exactes}
+\texttt{linprog} (HiGHS) donne l'optimum de la version A en 0,02~s (médiane), réalisable dans les 30 scénarios,
+sans charge et décharge simultanées\ann{N2}. Pour la version B, SLSQP (4 démarrages fixés a priori, 12~s en
+médiane) est présenté comme une \textbf{référence locale} : ses démarrages ne convergent pas tous au même point
+(écart jusqu'à 4,6~u.m.)\ann{N2}. \emph{Contrôle du relecteur} : une borne inférieure de Frank-Wolfe donne un
+écart relatif d'au plus $3\times10^{-9}$ sur les 30 scénarios, ce qui fait de la solution SLSQP un optimum
+global à la tolérance près sur ce problème convexe ; ce contrôle n'est reproduit par aucun fichier du dépôt.
+Aucun algorithme n'a d'écart négatif en version B.
+
+\subsection{Résultats : écarts au solveur}
+\begin{table}[H]
+\centering\small
+\caption[]{Écart relatif au coût de référence (médiane [Q1 ; Q3], 30 scénarios, budget 20\,000).
+\synth{}. Source\ann{N3}.}
+\label{tab:energie}
+\begin{tabular}{lll}
+\toprule
+Algorithme & Version A (réf.\ \texttt{linprog}) & Version B (réf.\ SLSQP) \\
+\midrule
+GWO              & 2,22\,\% [0,66 ; 3,30]   & 1,85\,\% [1,44 ; 3,53] \\
+GWO + contrôleur & 3,21\,\% [1,99 ; 5,79]   & 2,35\,\% [1,64 ; 3,81] \\
+PSO              & 1,16\,\% [0,94 ; 1,45]   & 1,58\,\% [1,32 ; 1,88] \\
+Recherche aléatoire & 10,79\,\% [8,64 ; 13,75] & 12,22\,\% [10,04 ; 14,81] \\
+Règle simple     & 4,86\,\% [4,19 ; 9,77]   & 3,48\,\% [2,94 ; 7,27] \\
+Aucune batterie  & 13,58\,\% [12,25 ; 19,74] & 9,54\,\% [8,56 ; 14,07] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Aucune métaheuristique n'atteint l'optimum de la version A : le meilleur run GWO est à 0,31\,\% au-dessus, le
+meilleur PSO à 0,55\,\%\ann{N3}. Solutions non réalisables (violation $> 10^{-6}$~kWh) : aucune pour GWO et
+PSO ; 1/30 pour la recherche aléatoire en A (0,042~kWh) et 3/30 pour GWO + contrôleur en B (au plus
+0,0079~kWh), violations minimes, pénalisées et donc incluses dans l'objectif comparé\ann{N4}. En exploratoire,
+GWO, PSO et GWO + contrôleur battent la règle simple dans 29 ou 30 scénarios sur 30, et la règle simple bat
+« aucune batterie » dans 30 scénarios sur 30\ann{N6}.
+
+\subsection{Famille préenregistrée de 4 tests}
+\begin{table}[H]
+\centering\small
+\caption[]{Famille confirmatoire, Wilcoxon de Pratt apparié par scénario, Holm sur 4. $r > 0$ : $b$ a les
+plus petits écarts. \synth{}. Source\ann{N5}.}
+\label{tab:energie_tests}
+\begin{tabular}{lrrrrl}
+\toprule
+Test ($a$ vs $b$) & $p$ brute & $p_{\text{Holm}(4)}$ & $r$ & scénarios $a$ / $b$ & Conclusion \\
+\midrule
+GWO vs PSO, A & 0,0012 & \textbf{0,0037} & $+0{,}65$ & 11 / 19 & PSO meilleur \\
+GWO vs PSO, B & 0,033 & 0,065 & $+0{,}45$ & 13 / 17 & non significatif \\
+GWO + contr.\ vs GWO, A & 0,00067 & \textbf{0,0027} & $+0{,}68$ & 6 / 24 & contrôleur pire \\
+GWO + contr.\ vs GWO, B & 0,064 & 0,065 & $+0{,}39$ & 13 / 17 & non significatif \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Résultat négatif, rapporté tel quel : en version A, le PSO est meilleur que le GWO et le contrôleur HMM + flou
+\emph{dégrade} le GWO ; en version B, aucun test n'est significatif après Holm.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{energy/ecarts_boites.png}
+\caption[]{Écarts relatifs au solveur par algorithme, versions A et B, 30 scénarios. Données \synth{}.
+Source : \src{results/energy/ecarts_boites.png}, données \src{results/energy/runs_par_scenario.csv}.}
+\label{fig:energie}
+\end{figure}
+
+\subsection{Test du biais vers l'origine (exploratoire)}
+Le même problème (version A) est écrit de deux façons : (i) « batterie inactive » au centre du domaine,
+$p \in [-P_{\max}, P_{\max}]$ ; (ii) domaine décalé, $u = p + 0{,}4\,P_{\max} \in [-0{,}6\,P_{\max},
+1{,}4\,P_{\max}]$, avec le même ensemble réalisable. Résultats\ann{N7} :
+\begin{itemize}
+  \item \textbf{GWO} : médiane 2,22\,\% en écriture centrée, 3,33\,\% en écriture décalée ; différence
+  médiane $+0{,}88$ point [$-0{,}74$ ; $+2{,}91$], pire en décalé dans 18 scénarios sur 30. La différence
+  \textbf{n'est pas significative} ($p$ brute $0{,}064$, test exploratoire) : on ne conclut pas. La
+  direction est concordante avec le biais vers l'origine (l'optimum contient beaucoup de $p_t = 0$, qui est
+  l'origine dans l'écriture centrée), sans le démontrer.
+  \item \textbf{PSO} : invariant par translation ; les deux écritures donnent les mêmes résultats au bruit
+  d'arrondi près ($|$différence$| \le 1{,}6\times10^{-14}$). Un test sur ce bruit n'aurait pas de sens.
+\end{itemize}
+
+\subsection{Limites et portée}
+\begin{itemize}
+  \item \textbf{Un solveur classique reste préférable sur ce problème.} \texttt{linprog} donne l'optimum exact
+  de la version A en 0,02~s, sans violation ; aucune métaheuristique ne l'atteint en 20\,000 évaluations
+  (environ 1 à 2~s). En version B, SLSQP fait mieux que tous les algorithmes dans les 30 scénarios.
+  \item Les données sont \synth{} ; \textbf{aucun gain réel n'est démontré}, ni pour un quartier ni pour un
+  réseau, ni sur des tarifs réels.
+  \item Un seul jour, prévisions parfaites de la charge et du solaire, pas d'incertitude ; réglages par
+  défaut des algorithmes et un seul budget ; un seul décalage pour le test du biais.
+  \item La pénalité fixée a priori laisse passer des violations minimes ; un autre traitement des contraintes
+  (réparation, projection) changerait sans doute les écarts.
+  \item Le contrôleur HMM + flou a été conçu pour un autre contexte (multi-meutes, fonctions de test) et n'est
+  utilisé ici que par sa sortie $a$.
+\end{itemize}
+
+\paragraph{Perspective.} Le solveur de diffusion de la section~\ref{sec:edp} pourrait être réutilisé pour
+simuler la dispersion d'un polluant en ville ; cela n'a pas été fait.

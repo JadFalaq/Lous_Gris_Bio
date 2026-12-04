@@ -1,0 +1,255 @@
+\documentclass[11pt,aspectratio=169]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[french]{babel}
+\usepackage{booktabs}
+\usepackage{graphicx}
+
+% Mêmes figures que les dossiers results/*/ (aucune copie)
+\graphicspath{{../../results/}}
+
+\usetheme{default}
+\usecolortheme{seahorse}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}{\hfill\scriptsize\insertframenumber/\inserttotalframenumber\hspace{1em}\vspace{0.6em}}
+\setbeamerfont{frametitle}{size=\large}
+
+\newcommand{\synth}{\textcolor{orange!80!black}{\textbf{SYNTHÉTIQUE}}}
+\newcommand{\src}[1]{{\scriptsize\textcolor{gray}{Source : \texttt{\detokenize{#1}}}}}
+
+\title{Le loup gris comme source d'algorithmes}
+\subtitle{GWO, multi-meutes, contrôle des paramètres, mouvement réel de 12 loups d'Alberta, application énergie}
+\author{Projet « Loup gris » -- cours de bio-algorithmique}
+\date{Décembre 2026}
+
+\begin{document}
+
+% 1 ---------------------------------------------------------------
+\begin{frame}
+  \titlepage
+  \centering\small Les résultats principaux sont pour la plupart \textbf{négatifs} et rapportés tels quels.
+\end{frame}
+
+% 2 ---------------------------------------------------------------
+\begin{frame}{Un cadre strict : même budget, 30 graines, fonctions décalées}
+  \begin{itemize}
+    \item Tous les algorithmes comparés ont le \textbf{même budget} (100\,000 évaluations en D = 10) et
+          \textbf{30 graines} ; aléa par \texttt{np.random.default\_rng(seed)} uniquement.
+    \item 5 fonctions de test, \textbf{décalées et non décalées} (10 problèmes) : le GWO est connu pour être
+          attiré par l'origine (Niu et al.\ 2019).
+    \item Wilcoxon apparié par graine, taille d'effet signée, Holm par famille.
+    \item Statut des tests : phase 1, 40 tests désignés après coup (\emph{confirmatoire faible}) ;
+          contrôle, 30 \textbf{préenregistrés} ; énergie, 4 \textbf{préenregistrés} ; bandit et supervisé,
+          \emph{exploratoires}.
+    \item Alpha, beta, delta = les 3 meilleures solutions : une \textbf{abstraction} ; une meute sauvage est une
+          famille (Mech 1999).
+    \item Fonctions de test, bandit, territoire, quartier : \synth{} -- rien sur de vrais loups.
+  \end{itemize}
+\end{frame}
+
+% 3 ---------------------------------------------------------------
+\begin{frame}{Le GWO excelle quand l'optimum est en 0, pas ailleurs}
+  \centering
+  \includegraphics[width=\linewidth]{optim/convergence_decale.png}
+  \begin{itemize}\small
+    \item Non décalé : GWO au plancher 1e-8 sur sphere et ackley ; décalé : échec sur 30/30 graines pour sphere,
+          rosenbrock, rastrigin, griewank (26/30 sur ackley).
+    \item GWO vs PSO (Holm sur 40) : \textbf{PSO meilleur} sur 4 fonctions décalées sur 5 et sur rosenbrock ;
+          GWO meilleur sur rastrigin et griewank non décalés.
+  \end{itemize}
+  \src{results/optim/synthese.csv, comparaisons_principales.csv} \synth
+\end{frame}
+
+% 4 ---------------------------------------------------------------
+\begin{frame}{Biais vers l'origine reproduit (diagnostic exploratoire)}
+  \begin{columns}[c]
+    \column{0.5\linewidth}
+      \includegraphics[width=\linewidth]{optim/diagnostic_decalage/erreur_vs_decalage.png}
+    \column{0.48\linewidth}
+      \small
+      \begin{itemize}
+        \item Sphere, optimum déplacé de 0 à 90 \% de la demi-largeur.
+        \item GWO : erreur médiane 0 en 0, puis 1,5e-5 dès 10 \% et 1,0e-3 à 90 \% ;
+              \textbf{30/30 échecs dès 10 \%}.
+        \item PSO : 0 échec jusqu'à 50 \% ; ses échecs à 75--90 \% viennent de son bord absorbant.
+        \item Mécanisme supposé (non démontré) : le terme $C\cdot L$ de $D = |C\cdot L - X|$.
+      \end{itemize}
+  \end{columns}
+  \vfill\src{results/optim/diagnostic_decalage/NOTES.md} \synth
+\end{frame}
+
+% 5 ---------------------------------------------------------------
+\begin{frame}{Multi-meutes : aucun gain démontré}
+  \centering
+  \includegraphics[width=\linewidth]{optim/convergence_ablation_decale.png}
+  \begin{itemize}\small
+    \item 3 meutes de 10 avec migration contre GWO à une meute : \textbf{0 problème sur 10} significatif
+          (Holm sur 40).
+    \item La migration \textbf{nuit} sur griewank décalé (sans migration meilleure sur 25 graines sur 30,
+          p Holm = 0,024).
+    \item Taille de meute (10 contre 30) : aucune différence après correction.
+  \end{itemize}
+  \src{results/optim/comparaisons_principales.csv} \synth
+\end{frame}
+
+% 6 ---------------------------------------------------------------
+\begin{frame}{Contrôle flou : moins bon que la loi linéaire (préenregistré)}
+  \centering
+  \includegraphics[width=\linewidth]{control/convergence_decale.png}
+  \begin{itemize}\small
+    \item 3 variantes (linéaire, flou, HMM + flou) $\times$ 10 problèmes = 30 tests fixés avant exécution.
+    \item \textbf{8/30 significatifs, tous en faveur du GWO linéaire} (rosenbrock, rastrigin, ackley,
+          griewank décalées).
+    \item HMM + flou contre flou seul : 0 sur 10. En décalé, les 3 variantes échouent aux seuils fixés a priori (1e-6 sur sphere, 1e-2 ailleurs) :
+          « meilleur » veut dire « échoue moins loin ».
+  \end{itemize}
+  \src{results/control/comparaisons_principales.csv} \synth
+\end{frame}
+
+% 7 ---------------------------------------------------------------
+\begin{frame}{Pourquoi : le stress sature, le contrôleur n'exploite jamais}
+  \centering
+  \includegraphics[width=0.9\linewidth]{control/trajectoires_a_taux.png}
+  \begin{itemize}\small
+    \item Stress = 1 dans 95 \% des points (contrôleurs) ; médiane à 1 dès 4 \% du budget.
+    \item Les règles « stress haut, distance basse » relancent l'exploration : a $\approx$ 0,93 en fin de budget
+          au lieu de 0 ; taux de migration $\approx$ 0,5 au lieu de 0,1.
+    \item Explication \emph{exploratoire} ; corriger les règles maintenant serait un réglage post hoc.
+  \end{itemize}
+  \src{results/control/NOTES.md, trajectoires.csv} \synth
+\end{frame}
+
+% 8 ---------------------------------------------------------------
+\begin{frame}{Données réelles : HMM de « régimes de mouvement », K = 4 préféré}
+  \centering
+  \includegraphics[width=\linewidth]{control/hmm_reel_selection.png}
+  \begin{itemize}\small
+    \item 12 loups d'Alberta (Latham \& Boutin 2019 ; Latham et al.\ 2011), 8\,106 pas de 2 h $\pm$ 15 min,
+          jamais à cheval sur une coupure.
+    \item K = 2, 3, 4 : \textbf{K = 4} meilleur en leave-one-wolf-out (12 loups sur 12 contre K = 3),
+          en découpage temporel purgé et au BIC.
+    \item Mais la vraisemblance croît encore de 3 à 4, sans plateau : pas de « vrai » nombre de régimes.
+  \end{itemize}
+  \src{results/control/hmm_reel_selection.csv}
+\end{frame}
+
+% 9 ---------------------------------------------------------------
+\begin{frame}{Des régimes statistiques, pas des comportements}
+  \begin{columns}[c]
+    \column{0.58\linewidth}
+      \includegraphics[width=\linewidth]{control/hmm_reel_regimes.png}
+    \column{0.4\linewidth}
+      \small
+      \begin{itemize}
+        \item Pas très courts ($\approx$ 20 m, bruit GPS), pas de $\approx$ 460 m avec demi-tours, longs pas droits,
+              longs pas sinueux.
+        \item \textbf{Aucune étiquette} traque / attaque : aucune donnée de comportement ne les valide.
+        \item Pas $<$ 50 m : angle mis à NaN (bruit GPS) ; 67 \% des angles manquent.
+        \item Sans lien avec le HMM \emph{a priori} du contrôleur.
+      \end{itemize}
+  \end{columns}
+  \vfill\src{results/control/hmm_reel_regimes.csv}
+\end{frame}
+
+% 10 --------------------------------------------------------------
+\begin{frame}{Supervisé : la persistance n'est pas battue en classification}
+  \centering
+  \includegraphics[width=0.88\linewidth]{supervised/metriques_tous.png}
+  \begin{itemize}\small
+    \item Pas suivant ; découpage temporel purgé (48 h) et leave-one-wolf-out.
+    \item 96 verdicts \emph{exploratoires}, Holm : 31 survivent. Sursaut en temporel : persistance battue sur
+          \textbf{aucune} métrique ; 3 classes : ni F1 ni BA.
+    \item Survivent : RMSE de la log-vitesse contre la constante ($\approx$ 10 \%), AUC à 3 classes (softmax en
+          temporel, 3 modèles en LOWO), MAE en LOWO ($\approx$ 0,07, pas avec l'IC par loups).
+  \end{itemize}
+  \src{results/supervised/verdict_holm.csv}
+\end{frame}
+
+% 11 --------------------------------------------------------------
+\begin{frame}{Biais-variance : les MLP perdent par la variance}
+  \centering
+  \includegraphics[width=0.85\linewidth]{supervised/biais_variance.png}
+  \begin{itemize}\small
+    \item 30 rééchantillons bootstrap par blocs, test fixe : log-vitesse, biais$^2$ + bruit 4,22 (MLP) contre
+          4,29 (Ridge).
+    \item Variance 0,451 (MLP gradient), 0,143 (MLP GWO), 0,022 (Ridge) : elle annule le gain.
+    \item Pour les poids du MLP, le GWO finit au-dessus du gradient sur 78 ajustements sur 78.
+  \end{itemize}
+  \src{results/supervised/biais_variance.csv, ajustements.csv}
+\end{frame}
+
+% 12 --------------------------------------------------------------
+\begin{frame}{Bandit contextuel : un résultat sur simulation, exploratoire}
+  \centering
+  \includegraphics[width=0.9\linewidth]{rl/regret_cumule.png}
+  \begin{itemize}\small
+    \item Simulation \synth{} : 5 actions, T = 5\,000, 30 graines ; regret médian LinUCB 86,2,
+          epsilon-greedy 176,1, aléatoire 1\,616,3 (oracle = 0).
+    \item Queue lourde : LinUCB au-dessus de 150 sur 6 graines sur 30. Plan non committé : \emph{exploratoire}.
+  \end{itemize}
+  \src{results/rl/synthese.csv}
+\end{frame}
+
+% 13 --------------------------------------------------------------
+\begin{frame}{EDP du marquage : solveur vérifié, condition sur $\Delta t$}
+  \centering
+  \includegraphics[width=0.9\linewidth]{pde/instabilite.png}
+  \begin{itemize}\small
+    \item $\partial_t c = D\Delta c - \lambda c + s$, Euler explicite : solution analytique retrouvée
+          (erreur relative $\le$ 2,4e-3), ordres 2,05 en espace et 1,00 en temps.
+    \item $\Delta t \le 1/(4D/h^2 + \lambda)$ : condition de positivité ; von Neumann est un peu plus large (1,0006 $\times$). À 1,02 $\times$ la
+          limite, valeurs négatives dès le 1\textsuperscript{er} pas ; la masse ne le détecte pas.
+  \end{itemize}
+  \src{results/pde/instabilite.csv, convergence.csv} \synth
+\end{frame}
+
+% 14 --------------------------------------------------------------
+\begin{frame}{Application énergie : une batterie de quartier sur 24 h}
+  \begin{itemize}
+    \item Problème \synth{} (aucune donnée réelle, unités monétaires fictives) : batterie 200 kWh, 50 kW,
+          rendement 0,95 ; charge à deux pics, solaire avec nuages aléatoires, tarif creuse / pleine / pointe.
+    \item Version A linéaire : référence \textbf{exacte} \texttt{linprog}. Version B avec dégradation :
+          référence SLSQP, optimum local seulement.
+    \item 30 scénarios, budget 20\,000 évaluations ; GWO, GWO + contrôleur, PSO, RS, règle simple, sans batterie.
+    \item \textbf{4 tests préenregistrés} (Holm sur 4) : GWO vs PSO et GWO + contrôleur vs GWO, versions A et B ;
+          mesure = écart relatif au coût du solveur.
+    \item Exploratoire : même problème écrit avec un domaine décalé, pour tester le biais vers l'origine.
+  \end{itemize}
+  \src{results/energy/NOTES.md (plan fixé avant exécution)}
+\end{frame}
+
+% 15 --------------------------------------------------------------
+\begin{frame}{Application énergie : le solveur exact reste préférable}
+  \centering
+  \includegraphics[width=0.8\linewidth]{energy/ecarts_boites.png}
+  \begin{itemize}\small
+    \item Écart médian au solveur (A) : PSO 1,16 \%, GWO 2,22 \%, règle simple 4,86 \%, aucune batterie
+          13,58 \% ; \texttt{linprog} donne l'optimum exact en 0,02 s.
+    \item Holm(4) : PSO meilleur que GWO en A (p = 0,0037) ; le contrôleur \textbf{dégrade} le GWO en A
+          (p = 0,0027) ; B non significatif (0,065 et 0,065). Domaine décalé : GWO +0,88 point, non significatif.
+    \item Données \synth{} : \textbf{aucun gain réel démontré}.
+  \end{itemize}
+  \src{results/energy/famille_principale.csv, ecarts_resume.csv, biais_origine.csv}
+\end{frame}
+
+% 16 --------------------------------------------------------------
+\begin{frame}{Ce qu'il faut retenir}
+  \small
+  \begin{itemize}
+    \item GWO : excellent quand l'optimum est en 0, dégradé dès qu'il quitte 0 ; PSO meilleur sur fonctions décalées.
+    \item Multi-meutes et contrôleur flou : \textbf{aucun gain} ; le flou fait moins bien que la loi linéaire.
+    \item Loups réels : 4 régimes de mouvement statistiques, sans interprétation comportementale ;
+          prédiction du pas suivant à peine meilleure que la persistance (seul gain net : RMSE contre la constante).
+    \item Énergie \synth{} : linprog (exact, A) et SLSQP (B) battent toutes les métaheuristiques ; le contrôleur dégrade le GWO.
+    \item Résultats négatifs rapportés tels quels, tests préenregistrés distingués des tests exploratoires.
+  \end{itemize}
+  \vspace{0.3em}
+  {\scriptsize\textbf{Références.} Mirjalili et al.\ (2014), \emph{Adv.\ Eng.\ Softw.} 69:46--61 ;
+  P.~Niu et al.\ (2019), \emph{Knowledge-Based Systems} 171:37--43 ;
+  Mech (1999), \emph{Can.\ J.\ Zool.} 77:1196--1203 ;
+  A.~D.~M.~Latham et al.\ (2011), \emph{Ecol.\ Appl.} 21(8):2854--2865 ;
+  Latham \& Boutin (2019), données Movebank, doi:10.5441/001/1.7vr1k987 (CC0).\par}
+\end{frame}
+
+\end{document}

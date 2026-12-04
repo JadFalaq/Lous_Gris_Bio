@@ -1,3 +1,10 @@
 .venv/
 data/
 __pycache__/
+livrables/slides/*.aux
+livrables/slides/*.log
+livrables/slides/*.out
+livrables/slides/*.toc
+livrables/slides/*.nav
+livrables/slides/*.snm
+livrables/slides/*.vrb

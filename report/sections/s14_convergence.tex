@@ -1,0 +1,24 @@
+\section{Convergence}
+\label{sec:convergence}
+
+\paragraph{Pas de garantie générale.} Le GWO, ses variantes multi-meutes et le PSO sont des métaheuristiques
+stochastiques. Il n'existe pas, pour elles, de garantie générale d'atteindre l'optimum global d'une fonction
+quelconque en un budget fini, et nous n'en revendiquons aucune : même la convergence de la population vers un
+point ne dirait pas que ce point est un optimum global. La recherche aléatoire converge en probabilité vers l'optimum global quand le
+budget tend vers l'infini, mais à une vitesse inutilisable en dimension 10 (erreur médiane de 2\,880 à 3\,130
+sur sphere après $10^5$ évaluations)\ann{O1}.
+
+\paragraph{Courbes empiriques.} Nous rapportons donc des courbes de convergence mesurées : meilleur score en
+fonction du nombre d'évaluations, médiane et quantiles sur 30 graines (figure~\ref{fig:optim}). Deux
+remarques :
+\begin{itemize}
+  \item dans notre GWO, $a$ est indexé sur le budget : la descente finale ($a \to 0$, exploitation) est
+  programmée en fin de budget. Une « progression lente » en fin de course ne signifie donc pas que le budget
+  manque ; avec un budget plus court, la même descente aurait lieu plus tôt ;
+  \item une courbe qui plafonne signale une stagnation, pas un optimum global. Sur les fonctions décalées, les
+  variantes GWO plafonnent au-dessus du seuil d'échec sur presque toutes les graines (tableau~\ref{tab:optim}).
+\end{itemize}
+
+\paragraph{Convergence au sens numérique.} Pour le schéma de diffusion (section~\ref{sec:edp}), la
+convergence est, elle, démontrable et vérifiée : ordre 2 en espace et 1 en temps, sous la condition
+$\Delta t \le \Delta t_{\max}$\ann{E2}. Il ne faut pas confondre les deux sens du mot.

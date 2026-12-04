@@ -1,0 +1,55 @@
+\section{Tests statistiques}
+\label{sec:tests}
+
+\subsection{Outils}
+Les comparaisons d'algorithmes portent sur des mesures appariées : à graine égale, tous les algorithmes voient
+le même problème (même décalage, même scénario).
+\begin{itemize}
+  \item \textbf{Friedman} : test de rangs global de $k$ algorithmes sur $n$ blocs (les graines, ou les
+  problèmes). Il dit seulement si les rangs moyens diffèrent ; nous ne l'utilisons qu'à titre exploratoire.
+  \item \textbf{Wilcoxon signé apparié, méthode de Pratt} : sur les différences $d_i = \text{erreur}_A -
+  \text{erreur}_B$. La méthode de Pratt garde les différences nulles dans le classement des rangs (puis les
+  écarte de la statistique), ce qui compte : avec le plancher $10^{-8}$, beaucoup de graines sont à égalité.
+  \item \textbf{Holm} : correction pour comparaisons multiples. On trie les $m$ valeurs $p$,
+  $p_{(1)} \le \dots \le p_{(m)}$, et on rejette tant que $p_{(i)} \le \alpha/(m - i + 1)$. Elle contrôle le
+  risque de rejeter à tort au moins une hypothèse vraie (FWER) au niveau $\alpha = 0{,}05$, sans hypothèse
+  d'indépendance, et elle rejette toujours au moins autant que Bonferroni.
+  \item \textbf{Taille d'effet rang-bisériale appariée} : $r = (S_+ - S_-)/(S_+ + S_-)$, où $S_\pm$ sont les
+  sommes des rangs des différences positives et négatives. $r \in [-1, 1]$ ; avec notre convention
+  $d = A - B$ sur une erreur à minimiser, $r < 0$ signifie que $A$ est meilleur. Nous donnons aussi le
+  nombre de graines gagnées par chaque algorithme. En présence d'égalités, $r$ (qui ne classe que les
+  différences non nulles) et le test de Pratt ne reposent pas exactement sur les mêmes rangs.
+\end{itemize}
+
+\subsection{Familles : préenregistrées ou exploratoires}
+Une famille est \emph{préenregistrée} si elle a été committée dans le dépôt avant toute exécution ;
+l'historique git en fait foi. Seules ces familles sont dites confirmatoires.
+
+\begin{table}[H]
+\centering\small
+\caption{Statut des familles de tests.}
+\label{tab:familles}
+\begin{tabular}{p{0.16\textwidth}p{0.08\textwidth}p{0.2\textwidth}p{0.42\textwidth}}
+\toprule
+Module & Tests & Statut & Détail \\
+\midrule
+Phase 1 (optim.) & 40 & confirmatoire \emph{faible} & 4 comparaisons $\times$ 10 problèmes, prévues au plan mais
+désignées comme famille principale \textbf{après} avoir vu les résultats ; Holm sur 40. 8 significatifs\ann{O2}. \\
+Contrôle & 30 & préenregistrée & 3 comparaisons $\times$ 10 problèmes, plan committé avant l'exécution ; Holm sur 30.
+8 significatifs, tous pour le GWO linéaire\ann{C1}. \\
+Énergie & 4 & préenregistrée & GWO vs PSO et GWO + contrôleur vs GWO, versions A et B ; Holm sur 4. 2 significatifs (version A : PSO meilleur, contrôleur pire)\ann{N5}. \\
+Bandit & 3 (+6) & \textbf{non} préenregistrée & plan jamais committé avant les exécutions : toutes les
+comparaisons sont exploratoires\ann{B2}. \\
+Supervisé & 96 (+48) & exploratoire & aucune hypothèse principale fixée à l'avance ; Holm sur 96 (31 survivent) et
+sur 48 avec l'intervalle par loups (16 survivent)\ann{S8}. \\
+Tout le reste & -- & exploratoire & Friedman, comparaisons contre RS, analyses par graine, diagnostics. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Phase 1 : correction globale.} En plus de la famille de 40, la campagne a produit 112 tests
+exploratoires (22 Friedman, 90 Wilcoxon) : 66 significatifs sans correction, 62 après Holm local, 57 après
+Holm global\ann{O4}. Parmi ces 57, 30 opposent un algorithme à la recherche aléatoire et 11 sont des Friedman
+du groupe contenant RS : ils sont triviaux. Il reste 15 Wilcoxon informatifs (14 PSO contre GWO ou MP-3x10,
+1 de l'ablation) et un Friedman d'ablation. Cela illustre pourquoi on ne compte pas les tests significatifs
+sans dire lesquels.
