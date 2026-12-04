@@ -25,3 +25,8 @@ Budget de calcul restant : environ 70 min (60 + 10 pour l'énergie).
 - Borne de Frank-Wolfe (contrôle du relecteur énergie) citée comme contrôle hors dépôt.
 - « CEC 2005 » retiré des livrables (référence non autorisée) au profit de « seuils fixés a priori ».
 - Sorties results/*/quick/ réécrites par run_all.sh restaurées par git checkout avant commit.
+
+## Extension v1.1 – énergie sur données réelles (début 2026-12-04 09:34 UTC, plafond 3 h)
+- Phase 1 (agent energie) : acquisition PVGIS + compteurs de ménages + tarif officiel, préparation, tests d'unités ; aucune optimisation avant le commit du plan.
+- Décision : le plan (results/energy_real/NOTES.md) sera écrit après la phase 1, car sa formulation dépend du tarif réellement vérifié (horaire ou autoconsommation) ; il sera committé avant toute exécution d'algorithme.
+- 09:48 : données acquises (PVGIS 5.3 SARAH3 Casablanca 2011-2014 ; LCL Londres 274 foyers, CC BY 4.0) ; tarif résidentiel plat vérifié (Redal 2023) -> formulation autoconsommation ; plan results/energy_real/NOTES.md committé avant toute optimisation.
