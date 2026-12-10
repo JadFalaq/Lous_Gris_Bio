@@ -90,6 +90,27 @@ et le test sur le fichier réel de tests/test_supervised.py est marqué « skipp
 EOF
 fi
 
+# Données réelles ouvertes de l'application énergie (PVGIS + compteurs de Londres)
+HAVE_ENERGY_DATA=1
+ENERGY_PV="data/energy/pvgis/pvgis_casablanca_2011_2014_1kWp.json"
+if [[ -f "$ENERGY_PV" ]] && [[ $(ls data/energy/lcl/LCL-June2015v2_*.csv.gz 2>/dev/null | wc -l) -eq 10 ]]; then
+    echo "Trouvé : données énergie réelles (data/energy/pvgis, data/energy/lcl, 10 parties)"
+else
+    HAVE_ENERGY_DATA=0
+    cat <<'EOF2'
+ABSENT ou incomplet : data/energy/ (application énergie sur données réelles ouvertes)
+Ces fichiers ne sont pas versionnés. Pour les obtenir (environ 4 min 30, 45 Mo) :
+  .venv/bin/python scripts/fetch_energy_data.py
+Sources :
+  - PVGIS 5.3 (JRC, Commission européenne), estimation satellitaire, Casablanca :
+    https://re.jrc.ec.europa.eu/api/v5_3/seriescalc
+  - SmartMeter Energy Consumption Data in London Households (UK Power Networks,
+    Low Carbon London), licence CC BY 4.0 :
+    https://data.london.gov.uk/dataset/smartmeter-energy-use-data-in-london-households
+Sans ces fichiers : run_energy_real.py est sauté.
+EOF2
+fi
+
 # ------------------------------------------------------------------ 3. tests
 step "pytest tests/" "$VENV_PY" -m pytest -q tests/
 
@@ -116,6 +137,13 @@ run_scripts() {
         step "run_energy.py ${q[*]:-}"           "$VENV_PY" experiments/run_energy.py "${q[@]}"
     else
         skip "run_energy.py ${q[*]:-}" "script absent"
+    fi
+    if [[ ! -f experiments/run_energy_real.py ]]; then
+        skip "run_energy_real.py ${q[*]:-}" "script absent"
+    elif [[ $HAVE_ENERGY_DATA == 1 ]]; then
+        step "run_energy_real.py ${q[*]:-}"      "$VENV_PY" experiments/run_energy_real.py "${q[@]}"
+    else
+        skip "run_energy_real.py ${q[*]:-}" "données data/energy/ absentes"
     fi
 }
 

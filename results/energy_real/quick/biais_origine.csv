@@ -1,0 +1,3 @@
+donnees,statut,algo,n,mediane_ecart_centree,q1_centree,q3_centree,mediane_ecart_decalee,q1_decalee,q3_decalee,mediane_diff_decalee_moins_centree,scenarios_pire_decalee,scenarios_meilleur_decalee,non_realisables_centree,non_realisables_decalee,p_brute,r_signe_decalee_moins_centree
+"DONNÉES RÉELLES OUVERTES (PVGIS, LCL) + HYPOTHÈSES",exploratoire,GWO,3,0.017680152334974726,0.013345179820459427,0.027019011664161836,0.022731501407702682,0.01661571134556048,0.031117481483311997,0.0031455905655723634,2,1,0,0,0.75,0.3333333333333333
+"DONNÉES RÉELLES OUVERTES (PVGIS, LCL) + HYPOTHÈSES",exploratoire,PSO,3,0.0350549308881217,0.027764439957481755,0.036370042160189714,0.03505493088812224,0.027764439957482026,0.03637004216019007,1.6653345369377348e-16,2,0,0,0,0.5,1.0

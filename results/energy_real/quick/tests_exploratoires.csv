@@ -1,0 +1,17 @@
+donnees,statut,test,p_brute,r_signe_a_moins_b,mediane_diff_a_moins_b,scenarios_gagnes_a,scenarios_gagnes_b,p_holm_exploratoire
+"DONNÉES RÉELLES OUVERTES (PVGIS, LCL) + HYPOTHÈSES",exploratoire,"GWO vs RS, version A",0.25,-1.0,-0.10065938518386233,3,0,1.0
+"DONNÉES RÉELLES OUVERTES (PVGIS, LCL) + HYPOTHÈSES",exploratoire,"PSO vs RS, version A",0.25,-1.0,-0.10196232528908958,3,0,1.0
+"DONNÉES RÉELLES OUVERTES (PVGIS, LCL) + HYPOTHÈSES",exploratoire,"GWO vs regle_gloutonne, version A",0.25,1.0,0.017680152334972724,0,3,1.0
+"DONNÉES RÉELLES OUVERTES (PVGIS, LCL) + HYPOTHÈSES",exploratoire,"PSO vs regle_gloutonne, version A",0.25,1.0,0.0350549308881217,0,3,1.0
+"DONNÉES RÉELLES OUVERTES (PVGIS, LCL) + HYPOTHÈSES",exploratoire,"GWO+controleur vs regle_gloutonne, version A",0.25,1.0,0.04167417651344576,0,3,1.0
+"DONNÉES RÉELLES OUVERTES (PVGIS, LCL) + HYPOTHÈSES",exploratoire,"regle_gloutonne vs aucune_batterie, version A",0.5,-1.0,-0.14108829737523743,2,0,1.0
+"DONNÉES RÉELLES OUVERTES (PVGIS, LCL) + HYPOTHÈSES",exploratoire,"RS vs aucune_batterie, version A",0.5,0.6666666666666666,0.011394444495481493,1,2,1.0
+"DONNÉES RÉELLES OUVERTES (PVGIS, LCL) + HYPOTHÈSES",exploratoire,"GWO vs RS, version B",0.25,-1.0,-0.15121517100047163,3,0,1.0
+"DONNÉES RÉELLES OUVERTES (PVGIS, LCL) + HYPOTHÈSES",exploratoire,"PSO vs RS, version B",0.25,-1.0,-0.10657488789813341,3,0,1.0
+"DONNÉES RÉELLES OUVERTES (PVGIS, LCL) + HYPOTHÈSES",exploratoire,"GWO vs regle_gloutonne, version B",0.5,0.6666666666666666,0.003192120099425061,1,2,1.0
+"DONNÉES RÉELLES OUVERTES (PVGIS, LCL) + HYPOTHÈSES",exploratoire,"PSO vs regle_gloutonne, version B",0.25,1.0,0.04774252693644269,0,3,1.0
+"DONNÉES RÉELLES OUVERTES (PVGIS, LCL) + HYPOTHÈSES",exploratoire,"GWO+controleur vs regle_gloutonne, version B",0.75,0.3333333333333333,0.0041179424442616625,1,2,1.0
+"DONNÉES RÉELLES OUVERTES (PVGIS, LCL) + HYPOTHÈSES",exploratoire,"regle_gloutonne vs aucune_batterie, version B",0.5,-1.0,-0.09926231153052921,2,0,1.0
+"DONNÉES RÉELLES OUVERTES (PVGIS, LCL) + HYPOTHÈSES",exploratoire,"RS vs aucune_batterie, version B",0.25,1.0,0.06483669793202193,0,3,1.0
+"DONNÉES RÉELLES OUVERTES (PVGIS, LCL) + HYPOTHÈSES",exploratoire,"biais GWO : décalée vs centrée, version A",0.75,0.3333333333333333,0.0031455905655723634,1,2,1.0
+"DONNÉES RÉELLES OUVERTES (PVGIS, LCL) + HYPOTHÈSES",exploratoire,"biais PSO : décalée vs centrée, version A",0.5,1.0,1.6653345369377348e-16,0,2,1.0

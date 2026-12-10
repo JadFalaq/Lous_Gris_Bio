@@ -1,0 +1,5 @@
+donnees,test,a,b,version,n,n_non_egaux,p_brute,r_signe_a_moins_b,mediane_diff_a_moins_b,scenarios_gagnes_a,scenarios_gagnes_b,egalites,p_holm_4,significatif_0_05,sens
+"DONNÉES RÉELLES OUVERTES (PVGIS, LCL) + HYPOTHÈSES","GWO vs PSO, version A",GWO,PSO,A,3,3,0.5,-0.6666666666666666,-0.011463741720897688,2,1,0,1.0,False,a meilleur (écart plus petit)
+"DONNÉES RÉELLES OUVERTES (PVGIS, LCL) + HYPOTHÈSES","GWO vs PSO, version B",GWO,PSO,B,3,3,0.25,-1.0,-0.04464028310233823,3,0,0,1.0,False,a meilleur (écart plus petit)
+"DONNÉES RÉELLES OUVERTES (PVGIS, LCL) + HYPOTHÈSES","GWO+controleur vs GWO, version A",GWO+controleur,GWO,A,3,3,0.25,1.0,0.020722011481770164,0,3,0,1.0,False,b meilleur
+"DONNÉES RÉELLES OUVERTES (PVGIS, LCL) + HYPOTHÈSES","GWO+controleur vs GWO, version B",GWO+controleur,GWO,B,3,3,0.75,0.3333333333333333,0.0009258223448366013,1,2,0,1.0,False,b meilleur
