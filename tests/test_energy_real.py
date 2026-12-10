@@ -262,6 +262,10 @@ def test_slsqp_cdeg0_matches_linprog(k):
     sq = er.solve_slsqp(sc, lp.p, c_deg=0.0)
     assert er.en.is_feasible(lp.p, sc)
     assert sq.cost == pytest.approx(lp.cost, abs=1e-4, rel=1e-6)
+    # le démarrage « solution_A » rend déjà le coût linprog : on exige que les démarrages
+    # qui en sont loin (p = 0, règle gloutonne) l'atteignent aussi, ce qui teste l'objectif SLSQP
+    for start in ("zero", "regle_gloutonne", "demi_solution_A"):
+        assert sq.info["per_start"][start]["obj"] == pytest.approx(lp.cost, abs=1e-4, rel=1e-6), start
     # en version B, c_deg > 0 : SLSQP ne fait pas pire que la solution A évaluée en B
     sqb = er.solve_slsqp(sc, lp.p)
     assert sqb.cost <= float(er.penalized(lp.p, sc, "B")) + 1e-6
@@ -312,3 +316,61 @@ def test_draw_dates_by_season():
     assert len(d) == 30 and len(set(d)) == 30 and d == sorted(d)
     assert pd.Series(er.season(d)).value_counts().to_dict() == {"DJF": 8, "SON": 8, "MAM": 7, "JJA": 7}
     assert d == er.draw_dates(load, pv, n=3)
+
+
+@pytest.mark.parametrize("k", [0, 1, 2])
+def test_slsqp_version_b_starts_agree_and_cdeg_counts(k):
+    """Version B (c_deg = 0,0036) : les 4 démarrages concordent (problème convexe) et
+    l'optimum est strictement meilleur que la solution A évaluée en B (c_deg compte)."""
+    sc = _toy_problem(k)
+    lp = er.solve_lp(sc)
+    sq = er.solve_slsqp(sc, lp.p)
+    objs = np.array([v["obj"] for v in sq.info["per_start"].values()])
+    assert len(objs) == 4
+    assert objs.max() - objs.min() <= 1e-6
+    assert sq.cost < float(er.penalized(lp.p, sc, "B")) - 1.0
+    assert sq.cost == pytest.approx(float(er.penalized(sq.p, sc, "B")))
+    # avec c_deg = 0, les mêmes démarrages redonnent le coût A (contrôle croisé)
+    assert er.solve_slsqp(sc, lp.p, c_deg=0.0).cost == pytest.approx(lp.cost, abs=1e-4, rel=1e-6)
+
+
+def test_load_all_summer_day_local_time(tmp_path):
+    """Pipeline complet (load_all) sur un jour d'été construit : la charge passe à l'heure de
+    Londres (BST = UTC+1) et le PV à l'heure de Casablanca (15/06/2013 : UTC+1)."""
+    import gzip
+
+    (tmp_path / "lcl").mkdir()
+    (tmp_path / "pvgis").mkdir()
+    lines = ["LCLid,stdorToU,DateTime,KWH/hh (per half hour) "]
+    t0 = pd.Timestamp("2013-06-14 00:00")
+    for k in range(3 * 48):                                    # 14, 15, 16 juin, en UTC
+        t = t0 + pd.Timedelta(minutes=30 * k)
+        lines.append(f"H1,Std,{t:%Y-%m-%d %H:%M:%S}.0000000,{0.5 * t.hour:.3f}")   # 1 h UTC -> kW = heure UTC
+    with gzip.open(tmp_path / "lcl" / "LCL-June2015v2_0.csv.gz", "wt") as g:
+        g.write("\n".join(lines) + "\n")
+    hourly = [{"time": f"{d:%Y%m%d}:{h:02d}09", "P": 10.0 * h} for d in pd.date_range("2013-06-14", "2013-06-16")
+              for h in range(24)]                              # P (W pour 1 kWc) = 10 x heure UTC
+    js = {"inputs": {"pv_module": {"peak_power": 1.0}}, "outputs": {"hourly": hourly}}
+    (tmp_path / "pvgis" / "pvgis_casablanca_2011_2014_1kWp.json").write_text(json.dumps(js))
+    load, pv, info = er.load_all(tmp_path)
+    day = pd.Timestamp("2013-06-15").date()
+    local_h = np.arange(24)
+    utc_h = (local_h - 1) % 24                                 # heure locale h = heure UTC h - 1
+    assert np.allclose(load.loc[("H1", day)].to_numpy(), utc_h)
+    assert np.allclose(pv.loc[day].to_numpy(), 10.0 * utc_h / 1000.0)
+    assert info["lcl"]["foyers"] == 1
+
+
+def test_draw_dates_fixed_seed_values():
+    """La graine du plan (20261204) fixe les dates tirées sur un calendrier construit."""
+    assert er.PLAN_SEED == 20261204
+    dates = pd.date_range("2012-01-01", "2013-12-31", freq="D").date
+    idx = pd.MultiIndex.from_product([[f"H{k}" for k in range(3)], dates])
+    load = pd.DataFrame(1.0, index=idx, columns=range(24))
+    pv = pd.DataFrame(0.5, index=dates, columns=range(24))
+    expected = ["2012-02-05", "2012-02-08", "2012-02-23", "2012-03-11", "2012-03-30", "2012-05-27",
+                "2012-05-29", "2012-06-02", "2012-07-21", "2012-10-25", "2012-11-12", "2012-11-30",
+                "2012-12-03", "2012-12-20", "2013-02-23", "2013-04-18", "2013-05-09", "2013-05-27",
+                "2013-06-03", "2013-06-13", "2013-08-12", "2013-08-26", "2013-08-28", "2013-09-01",
+                "2013-09-14", "2013-09-22", "2013-10-07", "2013-11-16", "2013-12-02", "2013-12-03"]
+    assert [str(d) for d in er.draw_dates(load, pv, n=3)] == expected

@@ -26,7 +26,7 @@ contextuel, une équation aux dérivées partielles, et une application « smart
 | **Bandit contextuel** (`results/rl/`) | Un agent apprend-il quand chasser ? | LinUCB, epsilon-greedy, aléatoire, oracle ; 30 graines | simulation (synthétique) | Regret médian LinUCB 86,2 contre 176,1 (epsilon-greedy) et 1 616,3 (aléatoire). Plan non préenregistré : **exploratoire**. |
 | **EDP** (`results/pde/`) | Simuler la diffusion du marquage olfactif | ∂c/∂t = D·Δc − λc + s, différences finies explicites, flux nul aux bords | vérification numérique | Solution analytique retrouvée ; ordres de convergence 2,05 (espace) et 1,00 (temps) ; Δt ≤ 1/(4D/h² + λ) est la condition de **positivité** (la stabilité de von Neumann est un peu plus large, 1,0006 ×). |
 | **Énergie, étude préliminaire** (`results/energy/`) | Le GWO peut-il planifier une batterie de quartier ? | Batterie sur 24 h, versions linéaire (A, référence linprog) et avec dégradation (B, référence SLSQP) ; 4 tests préenregistrés | scénarios synthétiques | Le **PSO bat le GWO** en version A (écart médian à l'optimum 1,16 % contre 2,22 %) ; le contrôleur dégrade le GWO ; rien de significatif en B. **Un solveur classique reste préférable.** |
-| **Énergie, données réelles ouvertes** (`results/energy_real/`) | Même question sur données réelles | Autoconsommation (tarif résidentiel plat) ; 30 journées ; 4 tests préenregistrés | solaire PVGIS (Casablanca, satellite) + compteurs de 274 foyers de Londres + tarifs hypothétiques | En version linéaire, une **règle gloutonne de quelques lignes est optimale** sur les 30 journées ; le PSO bat le GWO en B ; le contrôleur dégrade le GWO. ⚠️ *Relecture indépendante non terminée.* |
+| **Énergie, données réelles ouvertes** (`results/energy_real/`) | Même question sur données réelles | Autoconsommation (tarif résidentiel plat) ; 30 journées ; 4 tests préenregistrés | solaire PVGIS (Casablanca, satellite) + compteurs de 274 foyers de Londres + tarifs hypothétiques | En version linéaire, une **règle gloutonne de quelques lignes est optimale** sur les 30 journées ; le PSO bat le GWO en B ; le contrôleur dégrade le GWO. |
 
 ---
 
@@ -114,7 +114,7 @@ Le dossier `data/` n'est **pas versionné**. Sans les fichiers, `run_all.sh` exp
 ```bash
 .venv/bin/python scripts/fetch_energy_data.py
 ```
-- Solaire : PVGIS 5.3, Joint Research Centre de la Commission européenne, Casablanca 2011-2014, base PVGIS-SARAH3
+- Solaire : PVGIS 5.3, Joint Research Centre de la Commission européenne (« Data and calculations based on PVGIS – © European Union, Joint Research Centre »), Casablanca 2011-2014, base PVGIS-SARAH3
   (**estimations satellitaires**) — https://re.jrc.ec.europa.eu/api/v5_3/seriescalc
 - Consommation : « SmartMeter Energy Consumption Data in London Households », UK Power Networks (Low Carbon London),
   licence **CC BY 4.0** — https://data.london.gov.uk/dataset/smartmeter-energy-use-data-in-london-households.
@@ -155,7 +155,7 @@ run_all.sh            reproduction complète
 | Optimisation | 40 comparaisons, Holm(40) — 8 significatives | désignée après avoir vu les résultats (confirmatoire au sens faible) |
 | Contrôle | 30 comparaisons, Holm(30) — 8 significatives | préenregistrée |
 | Énergie (synthétique) | 4 comparaisons, Holm(4) — 2 significatives | préenregistrée |
-| Énergie (données réelles) | 4 comparaisons, Holm(4) — 3 significatives | préenregistrée ; module non relu |
+| Énergie (données réelles) | 4 comparaisons, Holm(4) — 3 significatives | préenregistrée |
 | Supervisé | 96 verdicts, Holm — 31 survivent | exploratoire |
 | Bandit | 3 comparaisons | exploratoire (plan non préenregistré) |
 
